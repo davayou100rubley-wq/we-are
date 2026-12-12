@@ -8,10 +8,7 @@
 <title>ВМЕСТЕ — неоновая соцсеть</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   01 · ТОКЕНЫ ПАЛИТРЫ · неоновая вывеска ночного города
-   Доминанта: глубокий индиго-ночь. Акценты: циан, маджента,
-   виолет. Семантика: мятный успех, амбер предупреждение,
-   неон-красный опасность, сигнальный синий verified.
+   01 · ТОКЕНЫ ПАЛИТРЫ
    ══════════════════════════════════════════════════════════════ */
 :root{
   --void:#05060f; --night:#080a18; --surface:#0d1026; --surface-2:#141838; --surface-3:#1b2050;
@@ -34,11 +31,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{
-  background:var(--void);color:var(--ink);font-family:var(--sans);
-  font-size:15px;line-height:1.45;overflow:hidden;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
+body{background:var(--void);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
 input,textarea,select{font:inherit;color:var(--ink)}
 img{display:block;max-width:100%}
@@ -46,22 +39,17 @@ a{color:var(--cyan)}
 ::selection{background:rgba(255,46,166,.42);color:#fff}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
 mark{background:rgba(0,229,255,.2);color:var(--cyan);border-radius:4px;padding:0 2px}
-
-/* ── Скроллбары в палитре приложения, не системные ── */
 *{scrollbar-width:thin;scrollbar-color:#7b2ff7 #070914}
 ::-webkit-scrollbar{width:10px;height:9px}
 ::-webkit-scrollbar-track{background:#070914;border-left:1px solid #131735}
-::-webkit-scrollbar-thumb{
-  background:linear-gradient(180deg,var(--cyan),var(--violet) 55%,var(--magenta));
-  border-radius:9px;border:2px solid #070914;
-}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--violet) 55%,var(--magenta));border-radius:9px;border:2px solid #070914}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--magenta),var(--violet) 55%,var(--cyan))}
 ::-webkit-scrollbar-corner{background:#070914}
 .thin::-webkit-scrollbar{height:5px;width:6px}
 .thin::-webkit-scrollbar-track{border:none}
 
 /* ══════════════════════════════════════════════════════════════
-   02 · ФОНОВЫЕ СЛОИ · аврора, перспективная сетка, зерно
+   02 · ФОНОВЫЕ СЛОИ
    ══════════════════════════════════════════════════════════════ */
 #bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .au{position:absolute;border-radius:50%;filter:blur(92px);opacity:.5;mix-blend-mode:screen}
@@ -71,29 +59,11 @@ mark{background:rgba(0,229,255,.2);color:var(--cyan);border-radius:4px;padding:0
 @keyframes drift-a{to{transform:translate(9vmax,7vmax) scale(1.16)}}
 @keyframes drift-b{to{transform:translate(-8vmax,-6vmax) scale(.9)}}
 @keyframes drift-c{to{transform:translate(-6vmax,-9vmax) scale(1.22)}}
-#floor{
-  position:absolute;left:-26%;right:-26%;bottom:-7%;height:45%;
-  background:
-    linear-gradient(rgba(0,229,255,.16) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,46,166,.13) 1px,transparent 1px);
-  background-size:58px 58px;
-  transform:perspective(430px) rotateX(63deg);
-  -webkit-mask-image:linear-gradient(transparent,#000 46%);
-  mask-image:linear-gradient(transparent,#000 46%);
-  animation:floor-run 5.5s linear infinite;
-}
+#floor{position:absolute;left:-26%;right:-26%;bottom:-7%;height:45%;background:linear-gradient(rgba(0,229,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,166,.13) 1px,transparent 1px);background-size:58px 58px;transform:perspective(430px) rotateX(63deg);-webkit-mask-image:linear-gradient(transparent,#000 46%);mask-image:linear-gradient(transparent,#000 46%);animation:floor-run 5.5s linear infinite}
 @keyframes floor-run{to{background-position:0 58px,0 0}}
-#grain{
-  position:absolute;inset:0;opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+#grain{position:absolute;inset:0;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
 #scan{position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(180deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px)}
-.rail{
-  position:fixed;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
-  letter-spacing:.9em;font-weight:800;font-size:52px;color:transparent;
-  -webkit-text-stroke:1px rgba(0,229,255,.12);z-index:0;pointer-events:none;
-  display:none;max-height:92vh;overflow:hidden;user-select:none;
-}
+.rail{position:fixed;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.9em;font-weight:800;font-size:52px;color:transparent;-webkit-text-stroke:1px rgba(0,229,255,.12);z-index:0;pointer-events:none;display:none;max-height:92vh;overflow:hidden;user-select:none}
 .rail-l{left:22px}
 .rail-r{right:22px;-webkit-text-stroke:1px rgba(255,46,166,.12)}
 @media(min-width:1260px){.rail{display:block}}
@@ -102,18 +72,9 @@ mark{background:rgba(0,229,255,.2);color:var(--cyan);border-radius:4px;padding:0
    03 · ПРИМИТИВЫ
    ══════════════════════════════════════════════════════════════ */
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 20px;border-radius:var(--r-md);font-weight:700;font-size:15px;
-  letter-spacing:.01em;transition:transform .18s var(--ease),box-shadow .22s,border-color .22s,color .22s;
-  border:1px solid transparent;min-height:46px;text-align:center;position:relative;overflow:hidden;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--r-md);font-weight:700;font-size:15px;letter-spacing:.01em;transition:transform .18s var(--ease),box-shadow .22s,border-color .22s,color .22s;border:1px solid transparent;min-height:46px;text-align:center;position:relative;overflow:hidden}
 .btn-primary{background:var(--ramp-btn);color:#fff;box-shadow:0 0 18px rgba(123,47,247,.48),0 4px 18px rgba(0,0,0,.5)}
-.btn-primary::after{
-  content:"";position:absolute;top:0;left:-70%;width:42%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
-  transform:skewX(-18deg);transition:left .55s var(--ease);
-}
+.btn-primary::after{content:"";position:absolute;top:0;left:-70%;width:42%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);transition:left .55s var(--ease)}
 .btn-primary:hover{box-shadow:0 0 30px rgba(255,46,166,.6),0 4px 18px rgba(0,0,0,.5);transform:translateY(-1px)}
 .btn-primary:hover::after{left:130%}
 .btn-primary:active{transform:scale(.975)}
@@ -128,16 +89,13 @@ mark{background:rgba(0,229,255,.2);color:var(--cyan);border-radius:4px;padding:0
 .btn-sm{padding:9px 14px;font-size:13px;border-radius:var(--r-sm);min-height:38px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:11.5px;color:var(--ink-dim);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.inp{
-  width:100%;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--hair-2);
-  background:rgba(9,11,26,.92);font-size:15px;transition:border-color .2s,box-shadow .2s;
-}
+.inp{width:100%;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--hair-2);background:rgba(9,11,26,.92);font-size:15px;transition:border-color .2s,box-shadow .2s}
 .inp::placeholder{color:var(--ink-faint)}
 .inp:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.13),var(--gl-c)}
 .inp.err{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,59,92,.13)}
 .inp.ok{border-color:rgba(34,255,176,.6)}
 textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
-.err-msg{color:var(--danger);font-size:12.5px;margin-top:5px;min-height:15px}
+.err-msg{color:var(--danger);font-size:12.5px;margin-top:5px;min-height:15px;line-height:1.45}
 .ok-msg{color:var(--mint);font-size:12.5px;margin-top:4px;min-height:15px;font-weight:600}
 .hint{font-size:12px;color:var(--ink-faint);margin-top:6px;line-height:1.5}
 .wrap{position:relative}
@@ -155,7 +113,6 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .chip-mutual{color:var(--mint);border-color:rgba(34,255,176,.45);background:rgba(34,255,176,.1);text-shadow:0 0 8px rgba(34,255,176,.45)}
 .chip-in{color:var(--cyan);border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.09)}
 .chip-out{color:var(--violet);border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}
-.chip-amber{color:var(--amber);border-color:rgba(255,194,71,.45);background:rgba(255,194,71,.09)}
 .sect{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin:20px 2px 11px;display:flex;align-items:center;gap:9px}
 .sect::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:var(--gl-c);flex:none}
 .sect.m::before{background:var(--magenta);box-shadow:var(--gl-m)}
@@ -173,14 +130,8 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .sk-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .stack{display:flex;flex-direction:column;gap:10px}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-
-/* ── Тосты ── */
 #toasts{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
-.toast{
-  pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;
-  border-radius:var(--r-md);background:rgba(10,12,28,.97);border:1px solid var(--hair-2);
-  box-shadow:0 10px 34px rgba(0,0,0,.62);animation:toast-in .34s var(--ease) both;font-size:14px;
-}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:rgba(10,12,28,.97);border:1px solid var(--hair-2);box-shadow:0 10px 34px rgba(0,0,0,.62);animation:toast-in .34s var(--ease) both;font-size:14px}
 .toast.out{animation:toast-out .3s ease both}
 .toast .t-ic{width:22px;height:22px;flex:none}
 .toast.ok{border-color:rgba(34,255,176,.55);box-shadow:var(--gl-mint),0 10px 34px rgba(0,0,0,.6)}
@@ -196,28 +147,16 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 @keyframes toast-out{to{opacity:0;transform:translateY(-12px) scale(.95)}}
 
 /* ══════════════════════════════════════════════════════════════
-   04 · АВТОРИЗАЦИЯ · первый экран, без нижней навигации
+   04 · АВТОРИЗАЦИЯ
    ══════════════════════════════════════════════════════════════ */
 #auth{position:fixed;inset:0;z-index:40;overflow-y:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;overscroll-behavior:contain}
-.auth-card{
-  width:min(94vw,432px);margin:auto;padding:28px 22px 30px;border-radius:24px;
-  background:linear-gradient(168deg,rgba(13,16,38,.96),rgba(8,10,24,.97));
-  border:1px solid var(--hair-2);
-  box-shadow:0 0 54px rgba(0,229,255,.11),0 0 110px rgba(255,46,166,.06),0 26px 64px rgba(0,0,0,.62);
-  animation:card-in .55s var(--ease) both;text-align:center;position:relative;overflow:hidden;
-}
-.auth-card::before{
-  content:"";position:absolute;left:50%;top:-140px;width:340px;height:340px;transform:translateX(-50%);
-  border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 66%);pointer-events:none;
-}
+.auth-card{width:min(94vw,432px);margin:auto;padding:28px 22px 30px;border-radius:24px;background:linear-gradient(168deg,rgba(13,16,38,.96),rgba(8,10,24,.97));border:1px solid var(--hair-2);box-shadow:0 0 54px rgba(0,229,255,.11),0 0 110px rgba(255,46,166,.06),0 26px 64px rgba(0,0,0,.62);animation:card-in .55s var(--ease) both;text-align:center;position:relative;overflow:hidden}
+.auth-card::before{content:"";position:absolute;left:50%;top:-140px;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 66%);pointer-events:none}
 @keyframes card-in{from{opacity:0;transform:translateY(26px) scale(.965)}to{opacity:1;transform:none}}
 .auth-logo{width:112px;height:112px;margin:0 auto 2px;animation:hover-float 4.6s ease-in-out infinite;position:relative}
 .auth-logo svg{width:100%;height:100%}
 @keyframes hover-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-.wordmark{
-  font-weight:800;letter-spacing:.22em;background:var(--ramp);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.wordmark{font-weight:800;letter-spacing:.22em;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent}
 .auth-title{font-size:34px;padding-left:.22em;line-height:1.15;position:relative}
 .auth-tag{color:var(--ink-dim);font-size:13.5px;margin:6px 0 20px;position:relative}
 .auth-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;text-align:left;position:relative}
@@ -225,46 +164,29 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ink-dim);border:1px solid transparent;transition:.2s;flex:none}
 .icon-btn:hover{color:var(--cyan);border-color:var(--hair-2);box-shadow:var(--gl-c)}
 .auth-form{text-align:left;position:relative}
-.pill{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;
-  border:1px solid var(--hair-2);font-size:11px;color:var(--ink-dim);margin-bottom:16px;
-  background:rgba(9,11,26,.72);letter-spacing:.04em;position:relative;
-}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;border:1px solid var(--hair-2);font-size:11px;color:var(--ink-dim);margin-bottom:16px;background:rgba(9,11,26,.72);letter-spacing:.04em;position:relative}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ink-faint);flex:none}
 .dot.ok{background:var(--mint);box-shadow:0 0 10px var(--mint);animation:blip 2.1s ease-in-out infinite}
 .dot.bad{background:var(--danger);box-shadow:0 0 10px var(--danger)}
 .dot.wait{background:var(--amber);box-shadow:0 0 10px var(--amber)}
 @keyframes blip{0%,100%{opacity:1}50%{opacity:.42}}
-.ava-pick{
-  width:96px;height:96px;border-radius:50%;margin:0 auto 12px;position:relative;cursor:pointer;
-  border:3px solid transparent;
-  background:linear-gradient(#0d1026,#0d1026) padding-box,var(--ramp-ring) border-box;
-  box-shadow:var(--gl-v);display:grid;place-items:center;overflow:hidden;transition:.22s var(--ease);
-}
+.ava-pick{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;position:relative;cursor:pointer;border:3px solid transparent;background:linear-gradient(#0d1026,#0d1026) padding-box,var(--ramp-ring) border-box;box-shadow:var(--gl-v);display:grid;place-items:center;overflow:hidden;transition:.22s var(--ease)}
 .ava-pick:hover{transform:scale(1.045);box-shadow:var(--gl-c)}
 .ava-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ava-pick .cam{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,5,12,.52);color:var(--cyan);opacity:0;transition:.2s}
 .ava-pick:hover .cam,.ava-pick:focus-visible .cam{opacity:1}
 .ava-hint{font-size:11.5px;color:var(--ink-faint);margin-bottom:16px}
-.setup-note{
-  margin-top:16px;padding:11px 13px;border-radius:var(--r-md);text-align:left;
-  border:1px solid rgba(255,194,71,.42);background:rgba(255,194,71,.07);
-  font-size:12.5px;color:#ffdf9e;line-height:1.5;position:relative;
-}
+.setup-note{margin-top:16px;padding:11px 13px;border-radius:var(--r-md);text-align:left;border:1px solid rgba(255,194,71,.42);background:rgba(255,194,71,.07);font-size:12.5px;color:#ffdf9e;line-height:1.5;position:relative}
 .setup-note b{color:var(--amber)}
 .setup-note button{color:var(--cyan);font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-top:6px;display:inline-block}
+.net-warn{margin-top:14px;padding:11px 13px;border-radius:var(--r-md);text-align:left;border:1px solid rgba(255,59,92,.45);background:rgba(255,59,92,.07);font-size:12.5px;color:#ffc4cf;line-height:1.5;position:relative}
+.net-warn b{color:var(--danger)}
 
 /* ══════════════════════════════════════════════════════════════
    05 · КАРКАС ПРИЛОЖЕНИЯ
    ══════════════════════════════════════════════════════════════ */
-#shell{
-  position:relative;z-index:1;max-width:560px;margin:0 auto;
-  height:100vh;height:100dvh;display:flex;flex-direction:column;
-  background:rgba(5,6,15,.86);
-}
-@media(min-width:920px){
-  #shell{border-left:1px solid var(--hair);border-right:1px solid var(--hair);box-shadow:0 0 70px rgba(0,229,255,.075),0 0 140px rgba(255,46,166,.05)}
-}
+#shell{position:relative;z-index:1;max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:rgba(5,6,15,.86)}
+@media(min-width:920px){#shell{border-left:1px solid var(--hair);border-right:1px solid var(--hair);box-shadow:0 0 70px rgba(0,229,255,.075),0 0 140px rgba(255,46,166,.05)}}
 #topbar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--hair);position:relative;background:rgba(6,8,18,.7)}
 #topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ramp);opacity:.6}
 .brand{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer;user-select:none}
@@ -280,11 +202,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .tab{display:none;padding:12px 12px 28px;animation:tab-in .34s var(--ease) both}
 .tab.on{display:block}
 @keyframes tab-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#nav{
-  flex:none;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
-  padding:6px 6px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);
-  background:rgba(7,9,20,.97);position:relative;
-}
+#nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 6px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);background:rgba(7,9,20,.97);position:relative}
 #nav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ramp);opacity:.5}
 .nb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;color:var(--ink-faint);font-size:9.5px;position:relative;transition:color .2s;border-radius:12px;letter-spacing:.01em;min-height:52px;justify-content:flex-end}
 .nb .ic{width:23px;height:23px;transition:filter .2s,transform .2s}
@@ -293,11 +211,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .nb.on .ic{filter:drop-shadow(0 0 7px rgba(0,229,255,.9));transform:translateY(-1px)}
 .nb.on::after{content:"";position:absolute;top:-7px;width:22px;height:3px;border-radius:3px;background:var(--cyan);box-shadow:var(--gl-c);animation:nav-dot .3s var(--ease)}
 @keyframes nav-dot{from{width:0;opacity:0}to{width:22px;opacity:1}}
-.badge{
-  position:absolute;top:0;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;
-  border-radius:9px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;
-  display:grid;place-items:center;box-shadow:0 0 10px rgba(255,59,92,.9);animation:pop .3s var(--ease);
-}
+.badge{position:absolute;top:0;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 10px rgba(255,59,92,.9);animation:pop .3s var(--ease)}
 @keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
 .plus-wrap{display:flex;justify-content:center;align-items:flex-end}
 .plus{position:relative;width:56px;height:56px;border-radius:50%;transform:translateY(-13px);transition:transform .2s var(--ease);filter:drop-shadow(0 0 14px rgba(255,46,166,.55))}
@@ -308,7 +222,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .plus:active{transform:translateY(-11px) scale(.95)}
 
 /* ══════════════════════════════════════════════════════════════
-   06 · СТОРИС И КАРТОЧКИ ПОСТОВ
+   06 · СТОРИС И ПОСТЫ
    ══════════════════════════════════════════════════════════════ */
 .stories{display:flex;gap:12px;overflow-x:auto;padding:5px 2px 13px;scroll-snap-type:x proximity}
 .st{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:70px;scroll-snap-align:start}
@@ -333,11 +247,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .orb svg{width:100%;height:100%}
 .invite h3{font-size:17px;margin-bottom:7px;position:relative}
 .invite p{font-size:13px;color:var(--ink-dim);margin-bottom:14px;position:relative;line-height:1.55}
-.post{
-  background:linear-gradient(162deg,var(--surface),#0a0d20);border:1px solid var(--hair);
-  border-radius:var(--r-lg);margin-bottom:14px;overflow:hidden;
-  animation:card-in .45s var(--ease) both;transition:border-color .25s,box-shadow .25s;
-}
+.post{background:linear-gradient(162deg,var(--surface),#0a0d20);border:1px solid var(--hair);border-radius:var(--r-lg);margin-bottom:14px;overflow:hidden;animation:card-in .45s var(--ease) both;transition:border-color .25s,box-shadow .25s}
 .post:hover{border-color:var(--hair-2);box-shadow:0 0 26px rgba(0,229,255,.08),0 10px 30px rgba(0,0,0,.4)}
 .p-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .ava{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--violet);box-shadow:0 0 8px rgba(139,92,246,.45);cursor:pointer;display:block;background:var(--surface);transition:.2s}
@@ -467,13 +377,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .stat b{display:block;font-size:18px;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
 .stat span{font-size:9px;color:var(--ink-dim);letter-spacing:.05em;text-transform:uppercase;font-weight:700}
 .prem-slot{margin:6px 0 12px}
-.btn-prem{
-  width:100%;padding:16px;font-size:15px;letter-spacing:.13em;font-weight:800;border-radius:15px;
-  color:#fff;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#0090b0,#7b2ff7 50%,#ff2ea6);
-  box-shadow:0 0 22px rgba(123,47,247,.6),0 0 46px rgba(255,46,166,.26);
-  animation:prem-pulse 2.5s ease-in-out infinite;
-}
+.btn-prem{width:100%;padding:16px;font-size:15px;letter-spacing:.13em;font-weight:800;border-radius:15px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#0090b0,#7b2ff7 50%,#ff2ea6);box-shadow:0 0 22px rgba(123,47,247,.6),0 0 46px rgba(255,46,166,.26);animation:prem-pulse 2.5s ease-in-out infinite}
 .btn-prem::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.36),transparent);animation:sweep 2.9s ease infinite}
 @keyframes sweep{0%{left:-80%}62%,100%{left:132%}}
 @keyframes prem-pulse{0%,100%{box-shadow:0 0 22px rgba(123,47,247,.6),0 0 46px rgba(255,46,166,.26)}50%{box-shadow:0 0 34px rgba(0,229,255,.66),0 0 72px rgba(255,46,166,.4)}}
@@ -544,13 +448,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
    ══════════════════════════════════════════════════════════════ */
 #modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,3,8,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 #modal.on{display:flex;animation:fade .2s ease}
-.mbox{
-  width:min(94vw,442px);max-height:88dvh;overflow-y:auto;margin:auto;
-  background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--hair-2);
-  border-radius:20px;padding:20px;
-  box-shadow:0 0 46px rgba(139,92,246,.3),0 26px 64px rgba(0,0,0,.7);
-  animation:modal-in .32s var(--ease) both;
-}
+.mbox{width:min(94vw,442px);max-height:88dvh;overflow-y:auto;margin:auto;background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--hair-2);border-radius:20px;padding:20px;box-shadow:0 0 46px rgba(139,92,246,.3),0 26px 64px rgba(0,0,0,.7);animation:modal-in .32s var(--ease) both}
 @keyframes modal-in{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
 .m-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .m-head h3{flex:1;font-size:17.5px;letter-spacing:.01em}
@@ -582,12 +480,7 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .share-box{padding:13px;border-radius:var(--r-md);border:1px dashed var(--hair-2);background:rgba(9,11,26,.7);font-size:13px;color:var(--ink-dim);margin-bottom:14px;word-break:break-all;line-height:1.5;font-family:var(--mono)}
 #sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(2,3,8,.68)}
 #sheet.on{display:flex;animation:fade .2s ease}
-.sbox{
-  width:min(100vw,560px);max-height:78dvh;display:flex;flex-direction:column;
-  background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--hair-2);
-  border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -10px 54px rgba(139,92,246,.28);
-  animation:sheet-up .32s var(--ease) both;
-}
+.sbox{width:min(100vw,560px);max-height:78dvh;display:flex;flex-direction:column;background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--hair-2);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -10px 54px rgba(139,92,246,.28);animation:sheet-up .32s var(--ease) both}
 @keyframes sheet-up{from{transform:translateY(64px);opacity:0}to{transform:none;opacity:1}}
 .s-head{display:flex;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--hair)}
 .s-head h3{flex:1;font-size:16px}
@@ -605,15 +498,10 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .c-send:active{transform:scale(.92)}
 
 /* ══════════════════════════════════════════════════════════════
-   13 · ПАНЕЛЬ ВЛАДЕЛЬЦА · скрыта от обычных пользователей
+   13 · ПАНЕЛЬ ВЛАДЕЛЬЦА
    ══════════════════════════════════════════════════════════════ */
 #owner{position:fixed;inset:0;z-index:46;overflow-y:auto;padding:18px;display:flex}
-.ow-card{
-  width:min(96vw,760px);margin:auto;padding:24px 20px;border-radius:24px;
-  background:linear-gradient(168deg,rgba(13,16,38,.97),rgba(8,10,24,.98));
-  border:1px solid var(--hair-2);box-shadow:0 0 60px rgba(0,229,255,.11),0 26px 64px rgba(0,0,0,.66);
-  animation:card-in .5s var(--ease) both;
-}
+.ow-card{width:min(96vw,760px);margin:auto;padding:24px 20px;border-radius:24px;background:linear-gradient(168deg,rgba(13,16,38,.97),rgba(8,10,24,.98));border:1px solid var(--hair-2);box-shadow:0 0 60px rgba(0,229,255,.11),0 26px 64px rgba(0,0,0,.66);animation:card-in .5s var(--ease) both}
 .ow-head{display:flex;align-items:center;gap:15px;margin-bottom:16px}
 .ow-hand{width:76px;height:76px;flex:none;animation:hover-float 4.6s ease-in-out infinite}
 .ow-hand svg{width:100%;height:100%}
@@ -640,9 +528,11 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 .dg.wait .dg-ic{color:var(--amber);border-color:rgba(255,194,71,.4)}
 .dg b{flex:1;font-weight:600}
 .dg span{font-size:11px;color:var(--ink-faint);text-align:right;max-width:52%}
+.promo-list{max-height:340px;overflow-y:auto;border:1px solid var(--hair-2);border-radius:var(--r-md);background:#05070f;padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:#a9d8ff;white-space:pre-wrap;word-break:break-all;margin-bottom:12px}
+.promo-list .ph{color:var(--magenta);font-weight:800;letter-spacing:.1em}
 
 /* ══════════════════════════════════════════════════════════════
-   14 · АДАПТИВ · портрет телефона в приоритете
+   14 · АДАПТИВ
    ══════════════════════════════════════════════════════════════ */
 @media(max-width:600px){
   .tab{padding:10px 10px 24px}
@@ -694,7 +584,6 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 </head>
 <body>
 
-<!-- Фоновые слои -->
 <div id="bg">
   <div class="au au-1"></div><div class="au au-2"></div><div class="au au-3"></div>
   <div id="floor"></div><div id="scan"></div><div id="grain"></div>
@@ -702,13 +591,9 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 <div class="rail rail-l" data-name-rail>ВМЕСТЕ</div>
 <div class="rail rail-r" data-name-rail>ВМЕСТЕ</div>
 
-<!-- Экраны входа и регистрации -->
 <div id="auth" hidden></div>
-
-<!-- Панель владельца -->
 <div id="owner" hidden></div>
 
-<!-- Приложение -->
 <div id="shell" hidden>
   <header id="topbar">
     <div class="brand" id="brand" title="ВМЕСТЕ">
@@ -737,7 +622,6 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
   </nav>
 </div>
 
-<!-- Просмотр сторис -->
 <div class="viewer" id="storyViewer" role="dialog" aria-label="Просмотр сторис">
   <div id="svBox">
     <div class="sv-bars" id="svBars"></div>
@@ -751,7 +635,6 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
   <button class="v-close" data-a="sv-close" aria-label="Закрыть"><span data-ic="close"></span></button>
 </div>
 
-<!-- Полноэкранная лента -->
 <div class="viewer" id="feedViewer" role="dialog" aria-label="Просмотр поста">
   <div id="fvStage"></div>
   <button class="fv-nav u" data-a="fv-prev" aria-label="Предыдущий пост"><span data-ic="up"></span></button>
@@ -759,7 +642,6 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
   <button class="v-close" data-a="fv-close" aria-label="Закрыть"><span data-ic="close"></span></button>
 </div>
 
-<!-- Комментарии -->
 <div id="sheet" role="dialog" aria-label="Комментарии">
   <div class="sbox">
     <div class="s-head">
@@ -786,18 +668,18 @@ textarea.inp{resize:vertical;min-height:88px;line-height:1.5}
 "use strict";
 /* ══════════════════════════════════════════════════════════════
    00 · КОНФИГУРАЦИЯ
-   Название соцсети меняется в одной строке ниже — оно сразу
-   применится к шапке, экрану входа, репостам и подписям.
-   Ключи Supabase вшиты: файл открывается сразу с регистрации,
-   никакой мастер настройки обычным пользователям не показывается.
-   Панель владельца: ?setup=1 в адресе или 5 быстрых нажатий по лого.
    ══════════════════════════════════════════════════════════════ */
 const APP_NAME = "ВМЕСТЕ";
 const SUPABASE_URL = "https://dauozqkeyjuayatrctuv.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhdW96cWtleWp1YXlhdHJjdHV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTk0OTgsImV4cCI6MjExMjY3NTQ5OH0.-8ixe9Hxt5ReUTItwBJyh_SM_5k2wIAiHOTrNd5RLkU";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uVjfB7gatZMSi0_2ICHiPw_iIiHrTd-";
-const POST_LIMIT = 2;            // постов в сутки
-const STORY_TTL = 86400000;      // сторис живут ровно 24 часа
+const POST_LIMIT = 2;
+const STORY_TTL = 86400000;
+
+/* Таймауты сети — главная защита от вечного спиннера.
+   AUTH держим шире: бесплатный проект Supabase после простоя
+   «просыпается» до 20–30 секунд, первый запрос обязан дождаться. */
+const T_API = 15000, T_AUTH = 30000, T_UPLOAD = 180000, T_WATCHDOG = 35000;
 
 /* ══════════════════════════════════════════════════════════════
    01 · УТИЛИТЫ
@@ -813,7 +695,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const digits = s => String(s || "").replace(/\D/g, "");
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },   // квота не беспокоит пользователя
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
 const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); };
@@ -845,11 +727,16 @@ function mulberry32(a){
 const TRANSLIT = { а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya" };
 const translit = n => String(n).toLowerCase().split("").map(c => TRANSLIT[c] != null ? TRANSLIT[c] : c).join("")
   .replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").slice(0,18) || "user";
+function plural(n, one, few, many){
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
 
 /* ══════════════════════════════════════════════════════════════
-   02 · ИКОНКИ · ЛОГО-РУКА · ОРБИТАЛЬНАЯ ИЛЛЮСТРАЦИЯ
-   Логотип: мультяшная неоновая рука — большой, указательный и
-   средний подняты, безымянный и мизинец согнуты.
+   02 · ИКОНКИ · ЛОГО · ОРБИТА
    ══════════════════════════════════════════════════════════════ */
 const ICONS = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
@@ -889,7 +776,7 @@ const ICONS = {
   layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
   ghost:'<circle cx="12" cy="10" r="7"/><path d="M5 10v9l2.4-2 2.3 2 2.3-2 2.3 2 2.3-2 2.4 2v-9"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/>',
   db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-  at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'
+  key:'<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M14 9l2 2"/>'
 };
 const icon = (n, cls) => '<svg class="ic ' + (cls||"") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n]||"") + '</svg>';
 function hydrate(root){
@@ -913,9 +800,7 @@ const ORB = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient
 + '<circle cx="80" cy="38" r="3.4" fill="#ff2ea6"/><circle cx="22" cy="64" r="2.6" fill="#00e5ff"/><circle cx="62" cy="82" r="2.2" fill="#ffc247"/></svg>';
 
 /* ══════════════════════════════════════════════════════════════
-   03 · ЗВУК · WebAudio-синтез, включён по умолчанию,
-   один видимый переключатель в шапке глушит всё сразу.
-   Каждый звук привязан к видимому действию.
+   03 · ЗВУК
    ══════════════════════════════════════════════════════════════ */
 let AC = null, MASTER = null;
 const prefs = Object.assign({ sound: true }, store.get("vmeste.prefs") || {});
@@ -958,9 +843,10 @@ const sfx = {
 };
 
 /* ══════════════════════════════════════════════════════════════
-   04 · ПРОМОКОДЫ · 800 штук вшиты детерминированно.
-   В интерфейсе не отображаются нигде.
-   500 · месяц / 100 · полгода / 100 · год / 100 · навсегда
+   04 · ПРОМОКОДЫ · 800 штук, детерминированный генератор
+   с фиксированными сидами: коды одинаковы всегда и у всех,
+   воспроизводимы, проверяемы. В интерфейсе не показываются,
+   кроме панели владельца (кнопка «Показать все промокоды»).
    ══════════════════════════════════════════════════════════════ */
 const PROMO_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const PROMO_PREFIX = "ВМЕСТЕ-";
@@ -980,6 +866,10 @@ const PROMO_MAP = new Map();
 Object.keys(PROMO).forEach(plan => PROMO[plan].forEach(code => PROMO_MAP.set(code, plan)));
 const PLAN_MS = { month: 30*DAY, half: 182*DAY, year: 365*DAY };
 const PLAN_LABEL = { month:"Месяц", half:"Полгода", year:"Год", forever:"Навсегда" };
+function promoDump(){
+  const titles = { month:"МЕСЯЦ · 500 шт.", half:"ПОЛГОДА · 100 шт.", year:"ГОД · 100 шт.", forever:"НАВСЕГДА · 100 шт." };
+  return Object.keys(PROMO).map(k => "=== " + titles[k] + " ===\n" + PROMO[k].join("\n")).join("\n\n");
+}
 
 /* ══════════════════════════════════════════════════════════════
    05 · SQL-СХЕМА · копируется кнопкой из панели владельца
@@ -1107,6 +997,20 @@ const SQL = [
 "drop policy if exists pr_ins on public.promo_uses;",
 "create policy pr_ins on public.promo_uses for insert to authenticated with check (user_id = auth.uid());",
 "",
+"-- ПРАВА РОЛЯМ (без них — permission denied for table profiles)",
+"grant usage on schema public to anon, authenticated, service_role;",
+"grant select on all tables in schema public to anon, authenticated;",
+"grant insert, update, delete on all tables in schema public to authenticated;",
+"grant all on all tables in schema public to service_role;",
+"grant usage, select on all sequences in schema public to anon, authenticated;",
+"grant all on all sequences in schema public to service_role;",
+"grant execute on all functions in schema public to anon, authenticated, service_role;",
+"alter default privileges in schema public grant select on tables to anon, authenticated;",
+"alter default privileges in schema public grant insert, update, delete on tables to authenticated;",
+"alter default privileges in schema public grant all on tables to service_role;",
+"alter default privileges in schema public grant usage, select on sequences to anon, authenticated;",
+"alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;",
+"",
 "-- профиль создаётся автоматически при регистрации",
 "create or replace function public.on_signup() returns trigger language plpgsql security definer set search_path=public as $$",
 "begin",
@@ -1135,14 +1039,14 @@ const SQL = [
 "end $$;",
 "grant execute on function public.find_login(text) to anon, authenticated;",
 "",
-"-- свободен ли username (безлимитная смена ника)",
+"-- свободен ли username",
 "create or replace function public.username_available(uname text) returns boolean",
 "language sql security definer set search_path=public as $$",
 "  select not exists(select 1 from public.profiles where lower(username) = lower(trim(uname)) and id <> auth.uid());",
 "$$;",
 "grant execute on function public.username_available(text) to anon, authenticated;",
 "",
-"-- нормализация ника и счётчик версий аватарки",
+"-- нормализация ника, уникальность, версия аватарки",
 "create or replace function public.profile_guard() returns trigger language plpgsql security definer set search_path=public as $$",
 "begin",
 "  new.username := lower(trim(new.username));",
@@ -1241,7 +1145,10 @@ const SQL = [
 ].join("\n");
 
 /* ══════════════════════════════════════════════════════════════
-   06 · ТРАНСПОРТ SUPABASE · REST / AUTH / STORAGE
+   06 · ТРАНСПОРТ SUPABASE · ВСЕ ЗАПРОСЫ С ТАЙМАУТОМ
+   Здесь жил баг: fetch без AbortSignal висел вечно, и кнопка
+   «Создаю…» крутила бесконечно. Теперь任何 запрос обязан
+   завершиться за отведённое время — зависание невозможно физически.
    ══════════════════════════════════════════════════════════════ */
 const SES_KEY = "vmeste.session.v4";
 const CFG = { url: SUPABASE_URL, key: SUPABASE_ANON_KEY, alt: SUPABASE_PUBLISHABLE_KEY };
@@ -1249,18 +1156,36 @@ let SESSION = store.get(SES_KEY) || null;
 let keyFlipped = false;
 const base = () => String(CFG.url || "").replace(/\/+$/, "");
 
+/* fetch с принудительным обрывом по таймеру */
+function fetchT(url, init, ms){
+  const limit = ms || T_API;
+  let ctrl = null;
+  try { if ("AbortController" in window) ctrl = new AbortController(); } catch(e){}
+  const timer = setTimeout(() => { if (ctrl) { try { ctrl.abort(); } catch(e){} } }, limit);
+  return fetch(url, Object.assign({}, init || {}, ctrl ? { signal: ctrl.signal } : {}))
+    .then(r => { clearTimeout(timer); return r; })
+    .catch(e => {
+      clearTimeout(timer);
+      if (e && (e.name === "AbortError" || /abort/i.test(String(e.message))))
+        throw new Error("Превышено время ожидания ответа сервера");
+      throw e;
+    });
+}
+
 function humanError(e){
   const m = String((e && e.message) || e || "Ошибка");
+  if (/Превышено время ожидания|timed out|AbortError/i.test(m))
+    return "Сервер не отвечает вовремя. Бесплатный проект Supabase после простоя «засыпает» — первый запрос может идти до 30 с. Открой dashboard.supabase.com и убедись, что проект не на паузе, затем повтори.";
   if (/row-level security|42501/i.test(m)) return "Нет прав на действие. Выполни SQL-схему в Supabase (панель владельца).";
   if (/Failed to fetch|NetworkError|load failed/i.test(m)) return "Нет связи с базой. Проверь интернет.";
   if (/Invalid login credentials/i.test(m)) return "Неверный логин или пароль";
-  if (/Email not confirmed/i.test(m)) return "Почта не подтверждена. В Supabase выключи Confirm email.";
+  if (/Email not confirmed/i.test(m)) return "Почта не подтверждена. В Supabase выключи Confirm email (Authentication → Sign In / Up → Email).";
   if (/already registered|already been registered|already exists/i.test(m)) return "Эта почта уже зарегистрирована";
   if (/Password should be/i.test(m)) return "Пароль слишком короткий — минимум 6 символов";
   if (/Bucket not found/i.test(m)) return "Нет хранилища медиа. Выполни SQL-схему целиком.";
   if (/relation .* does not exist|42P01|schema cache/i.test(m)) return "Таблицы не созданы. Выполни SQL-схему в Supabase.";
   if (/maximum allowed size|Payload too large/i.test(m)) return "Файл слишком большой — лимит 50 МБ";
-  if (/duplicate key|unique constraint/i.test(m)) return "Этот username уже занят";
+  if (/duplicate key|unique constraint|уже занят/i.test(m)) return "Этот username уже занят";
   if (/Invalid API key|legacy api keys|No API key found/i.test(m)) return "Ключ API не принят. Открой панель владельца.";
   return m;
 }
@@ -1293,11 +1218,11 @@ function setSession(d){
 }
 async function refreshToken(){
   if (!SESSION || !SESSION.refresh_token) throw new Error("Сессия истекла — войди снова");
-  const res = await fetch(base() + "/auth/v1/token?grant_type=refresh_token", {
+  const res = await fetchT(base() + "/auth/v1/token?grant_type=refresh_token", {
     method: "POST",
     headers: { apikey: CFG.key, "Content-Type": "application/json" },
     body: JSON.stringify({ refresh_token: SESSION.refresh_token })
-  });
+  }, T_AUTH);
   if (!res.ok) throw await readErr(res);
   const d = await res.json(); setSession(d); return d;
 }
@@ -1315,10 +1240,10 @@ async function rest(path, opts){
   const tok = await token();
   const h = headers(tok);
   if (opts.prefer) h.Prefer = opts.prefer;
-  const res = await fetch(base() + "/rest/v1/" + path, {
+  const res = await fetchT(base() + "/rest/v1/" + path, {
     method, headers: h,
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
-  });
+  }, opts.ms || T_API);
   if (!res.ok){
     const err = await readErr(res);
     if (!opts.retry){
@@ -1335,11 +1260,11 @@ async function rest(path, opts){
   return txt ? JSON.parse(txt) : null;
 }
 async function authCall(path, body, retry){
-  const res = await fetch(base() + "/auth/v1/" + path, {
+  const res = await fetchT(base() + "/auth/v1/" + path, {
     method: "POST",
     headers: { apikey: CFG.key, "Content-Type": "application/json" },
     body: JSON.stringify(body)
-  });
+  }, T_AUTH);
   if (!res.ok){
     const err = await readErr(res);
     if (!retry && isKeyIssue(err) && flipKey()) return authCall(path, body, true);
@@ -1352,11 +1277,14 @@ async function uploadBlob(blob, path, onProgress, retry){
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", base() + "/storage/v1/object/media/" + path);
+    xhr.timeout = T_UPLOAD;                       // загрузка тоже не висит вечно
     const h = headers(tok); delete h["Content-Type"];
     Object.keys(h).forEach(k => xhr.setRequestHeader(k, h[k]));
     xhr.setRequestHeader("Content-Type", blob.type || "application/octet-stream");
     xhr.setRequestHeader("x-upsert", "true");
     xhr.upload.onprogress = e => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+    xhr.ontimeout = () => reject(new Error("Загрузка не успела закончить — файл слишком большой или связь слабая"));
+    xhr.onerror = () => reject(new Error("Сеть недоступна"));
     xhr.onload = async () => {
       if (xhr.status >= 200 && xhr.status < 300){
         resolve(base() + "/storage/v1/object/public/media/" + path); return;
@@ -1369,7 +1297,6 @@ async function uploadBlob(blob, path, onProgress, retry){
       }
       reject(new Error(m));
     };
-    xhr.onerror = () => reject(new Error("Сеть недоступна"));
     xhr.send(blob);
   });
 }
@@ -1382,14 +1309,14 @@ async function removeObjects(urls){
   if (!names.length) return;
   try {
     const tok = await token();
-    await fetch(base() + "/storage/v1/object/media", {
+    await fetchT(base() + "/storage/v1/object/media", {
       method: "DELETE", headers: headers(tok), body: JSON.stringify({ prefixes: names })
     });
   } catch(e){}
 }
 
 /* ══════════════════════════════════════════════════════════════
-   07 · REALTIME · нативный WebSocket, авто-переподключение
+   07 · REALTIME
    ══════════════════════════════════════════════════════════════ */
 const RT = { ws: null, ref: 0, hb: null, alive: false, tries: 0, timer: null };
 function rtStop(){
@@ -1455,7 +1382,7 @@ function liveNotif(rec){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   08 · ХРАНИЛИЩЕ СОСТОЯНИЯ · единственный источник правды
+   08 · ХРАНИЛИЩЕ СОСТОЯНИЯ
    ══════════════════════════════════════════════════════════════ */
 const S = {
   me: null,
@@ -1524,6 +1451,9 @@ const API = {
     }));
     API.purgeStories();
   },
+  /* Профиль после регистрации: триггер уже создал строку — просто
+     дописываем метаданные. Если строки нет (старая база без триггера)
+     создаём её. Обе ветви с таймаутом, виснуть негде. */
   async ensureProfile(meta){
     const rows = await rest("profiles?id=eq." + S.me, { method: "PATCH", body: meta, prefer: "return=representation" });
     if (!rows || !rows.length){
@@ -1578,9 +1508,8 @@ const API = {
   async patchProfile(patch){ await rest("profiles?id=eq." + S.me, { method: "PATCH", body: patch }); },
   async uploadAvatar(blob){ return uploadBlob(blob, S.me + "/avatar_" + uid() + ".jpg"); },
   async usernameFree(u){
-    try {
-      return await rest("rpc/username_available", { method: "POST", body: { uname: u } });
-    } catch(e){
+    try { return await rest("rpc/username_available", { method: "POST", body: { uname: u } }); }
+    catch(e){
       const rows = await rest("profiles?username=eq." + enc(u) + "&select=id");
       return !rows.some(r => r.id !== S.me);
     }
@@ -1600,7 +1529,8 @@ const UI = {
   commentPost: null, confirmCb: null, modalKind: null,
   syncTimer: null, syncing: false, lastWheel: 0,
   regAvatar: null, unameTouched: false,
-  relTab: "followers", relUser: null, brandTaps: []
+  relTab: "followers", relUser: null, brandTaps: [],
+  authWatchdog: null, netWarn: false
 };
 let toastSeq = 0;
 const toastFns = new Map();
@@ -1662,7 +1592,7 @@ async function copyText(t){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   11 · МЕДИА-ХЕЛПЕРЫ · сжатие, кроп, аватар-заглушка, обложка
+   11 · МЕДИА-ХЕЛПЕРЫ
    ══════════════════════════════════════════════════════════════ */
 function compressImage(file, maxSide, quality){
   maxSide = maxSide || 1500; quality = quality || .86;
@@ -1768,13 +1698,14 @@ async function syncAll(loud){
   UI.syncing = true;
   try {
     await API.loadAll();
-    UI.loading = false; S.dbReady = true;
+    UI.loading = false; S.dbReady = true; UI.netWarn = false;
     setStatus(RT.alive ? "online" : "sync");
     repaint();
     if (loud) toast("Лента обновлена", "ok");
   } catch(e){
     UI.loading = false;
     setStatus("offline");
+    if (/Превышено время|Failed to fetch|Сеть/i.test(String(e.message))) UI.netWarn = true;
     if (loud) toast(humanError(e), "bad");
   } finally { UI.syncing = false; }
 }
@@ -1797,7 +1728,22 @@ function repaint(){
 
 /* ══════════════════════════════════════════════════════════════
    13 · ЭКРАНЫ ВХОДА И РЕГИСТРАЦИИ
+   Ключевое исправление: сторож на кнопках + обработка
+   «уже зарегистрирован» через автоматическую попытку входа.
    ══════════════════════════════════════════════════════════════ */
+function armWatchdog(btnId){
+  clearTimeout(UI.authWatchdog);
+  UI.authWatchdog = setTimeout(() => {
+    const b = $("#" + btnId);
+    if (b && b.disabled){
+      busy(btnId, false);
+      toast("Сервер молчит слишком долго. Проверь интернет и статус проекта Supabase, затем повтори.", "bad");
+      sfx.error();
+    }
+  }, T_WATCHDOG);
+}
+function disarmWatchdog(){ clearTimeout(UI.authWatchdog); UI.authWatchdog = null; }
+
 function showAuth(screen){
   rtStop(); S.me = null;
   $("#shell").hidden = true; $("#owner").hidden = true; $("#auth").hidden = false;
@@ -1806,6 +1752,9 @@ function showAuth(screen){
   const pill = '<div class="pill"><span class="dot ok"></span>Общая соцсеть · все устройства</div>';
   const setupNote = S.dbReady === false
     ? '<div class="setup-note"><b>База ещё не подготовлена.</b> Владельцу нужно один раз выполнить SQL-схему в Supabase — после этого регистрация заработает у всех.<br><button data-a="owner-open">Открыть инструкцию и SQL</button></div>'
+    : "";
+  const netNote = UI.netWarn
+    ? '<div class="net-warn"><b>Сеть не отвечает.</b> Бесплатный проект Supabase засыпает после простоя: открой dashboard.supabase.com, дождись, пока проект выйдет с паузы, и повтори регистрацию.</div>'
     : "";
   if (screen === "choice"){
     a.innerHTML = '<div class="auth-card">' + pill
@@ -1817,7 +1766,7 @@ function showAuth(screen){
       + '<button class="btn btn-ghost btn-block" data-a="auth-go" data-s="register">Зарегистрироваться</button>'
       + '</div>'
       + '<div class="hint" style="margin-top:16px">Одна база на всех: зарегистрируйся и позови друзей по ссылке — лента, лайки и подписки станут общими.</div>'
-      + setupNote + '</div>';
+      + netNote + setupNote + '</div>';
   }
   if (screen === "login"){
     a.innerHTML = '<div class="auth-card">' + pill
@@ -1830,7 +1779,7 @@ function showAuth(screen){
       + '<button type="button" class="eye" data-a="eye" data-t="liPass" aria-label="Показать пароль">' + icon("eye") + '</button>'
       + '</div><div class="err-msg" id="eLiPass"></div></div>'
       + '<button class="btn btn-primary btn-block" type="submit" id="liBtn">Войти</button>'
-      + '</form>' + setupNote + '</div>';
+      + '</form>' + netNote + setupNote + '</div>';
     $("#formLogin").addEventListener("submit", doLogin);
   }
   if (screen === "register"){
@@ -1854,7 +1803,8 @@ function showAuth(screen){
       + '<button type="button" class="eye" data-a="eye" data-t="rPass2" aria-label="Показать пароль">' + icon("eye") + '</button>'
       + '</div><div class="err-msg" id="eRPass2"></div></div>'
       + '<button class="btn btn-primary btn-block" type="submit" id="rBtn">Зарегистрироваться</button>'
-      + '</form>' + setupNote + '</div>';
+      + '<div class="hint" style="margin-top:8px">Если почта уже занята прошлой неудачной попыткой — приложение само попробует войти этими же данными.</div>'
+      + '</form>' + netNote + setupNote + '</div>';
     $("#formReg").addEventListener("submit", doRegister);
   }
   hydrate(a); a.scrollTop = 0;
@@ -1873,6 +1823,8 @@ function busy(id, on, text){
   if (on){ b.dataset.html = b.innerHTML; b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + (text || "Подожди…"); }
   else { b.disabled = false; if (b.dataset.html) b.innerHTML = b.dataset.html; }
 }
+
+/* ── Регистрация ── */
 async function doRegister(e){
   e.preventDefault(); audioBoot();
   const name = $("#rName").value.trim();
@@ -1888,16 +1840,45 @@ async function doRegister(e){
   ok = fieldError("rPass","eRPass", pass.length >= 6 ? "" : "Минимум 6 символов") && ok;
   ok = fieldError("rPass2","eRPass2", pass === pass2 ? "" : "Пароли не совпадают") && ok;
   if (!ok){ sfx.error(); return; }
-  busy("rBtn", true, "Создаю…");
+
+  busy("rBtn", true, "Создаю…"); armWatchdog("rBtn");
+  const hue = Math.floor(Math.random()*360);
+  const tz = -new Date().getTimezoneOffset();
   try {
-    const taken = await rest("profiles?username=eq." + enc(uname) + "&select=id");
-    if (taken.length){ fieldError("rUser","eRUser","Этот username занят"); sfx.error(); return; }
-    const hue = Math.floor(Math.random()*360);
-    const tz = -new Date().getTimezoneOffset();
-    const d = await authCall("signup", {
-      email: mail, password: pass,
-      data: { name, username: uname, phone, hue, tz_offset: tz }
-    });
+    /* Пред-проверка ника убрана: её роль берёт на собой триггер
+       profile_guard — меньше кругов по сети, меньше точек зависания. */
+    let d;
+    try {
+      d = await authCall("signup", {
+        email: mail, password: pass,
+        data: { name, username: uname, phone, hue, tz_offset: tz }
+      });
+    } catch(err){
+      /* Почта занята leftover-аккаунтом прошлой попытки →
+         пробуем войти теми же данными вместо отказа. */
+      if (/already registered|already been registered|already exists/i.test(err.message)){
+        toast("Эта почта уже есть в базе — пробую войти…", "info");
+        let ld;
+        try { ld = await authCall("token?grant_type=password", { email: mail, password: pass }); }
+        catch(err2){
+          if (/Email not confirmed/i.test(err2.message)){
+            disarmWatchdog(); busy("rBtn", false);
+            openModal('<div class="m-head"><h3>Аккаунт ждёт подтверждения</h3><button class="icon-btn" data-a="modal-close">' + icon("close") + '</button></div>'
+              + '<p style="color:var(--ink-dim);font-size:14px;line-height:1.55">Аккаунт <b>' + esc(mail) + '</b> создан ранее, но почта не подтверждена. Два выхода:</p>'
+              + '<p style="color:var(--ink-dim);font-size:13.5px;margin-top:10px;line-height:1.55"><b style="color:var(--cyan)">1.</b> Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b> → Save, затем повтори регистрацию.</p>'
+              + '<p style="color:var(--ink-dim);font-size:13.5px;margin-top:6px;line-height:1.55"><b style="color:var(--cyan)">2.</b> Supabase → SQL Editor → выполни: <code style="background:rgba(0,229,255,.12);color:var(--cyan);padding:1px 5px;border-radius:5px;font-family:var(--mono);font-size:12px">update auth.users set email_confirmed_at = now() where email_confirmed_at is null;</code> — после этого нажми «Войти».</p>', "info");
+            return;
+          }
+          throw err2;
+        }
+        setSession(ld); S.me = ld.user.id; S.dbReady = true;
+        try { await API.ensureProfile({ name, username: uname, phone, hue, tz_offset: tz }); } catch(e2){}
+        await enterApp();
+        toast("Всё готово — вход выполнен ✨", "ok");
+        return;
+      }
+      throw err;
+    }
     if (d.access_token){
       setSession(d); S.me = d.user.id; S.dbReady = true;
       try { await API.ensureProfile({ name, username: uname, phone, hue, tz_offset: tz }); } catch(err){}
@@ -1910,17 +1891,21 @@ async function doRegister(e){
       await enterApp();
       toast("Добро пожаловать, " + esc(name) + "! 💜", "ok");
     } else {
+      disarmWatchdog(); busy("rBtn", false);
       openModal('<div class="m-head"><h3>Подтверди почту</h3><button class="icon-btn" data-a="modal-close">' + icon("close") + '</button></div>'
-        + '<p style="color:var(--ink-dim);font-size:14px;line-height:1.55">Письмо отправлено на <b>' + esc(mail) + '</b>. Перейди по ссылке из письма и вернись —then войди.</p>'
-        + '<p class="hint" style="margin-top:10px">Чтобы вход работал сразу без писем: Supabase → Authentication → Providers → Email → выключи <b>Confirm email</b>.</p>'
+        + '<p style="color:var(--ink-dim);font-size:14px;line-height:1.55">Письмо отправлено на <b>' + esc(mail) + '</b>. Перейди по ссылке из письма и вернись — затем войди.</p>'
+        + '<p class="hint" style="margin-top:10px">Чтобы вход работал сразу без писем: Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b>.</p>'
         + '<div style="margin-top:14px"><button class="btn btn-primary btn-block" data-a="auth-go" data-s="login">Перейти ко входу</button></div>', "info");
     }
   } catch(err){
     S.dbReady = /does not exist|42P01|schema cache/i.test(String(err.message)) ? false : S.dbReady;
+    if (/Превышено время|Failed to fetch|Сеть/i.test(String(err.message))) UI.netWarn = true;
     toast(humanError(err), "bad"); sfx.error();
-    if (S.dbReady === false) showAuth("register");
-  } finally { busy("rBtn", false); }
+    if (S.dbReady === false || UI.netWarn) showAuth("register");
+  } finally { disarmWatchdog(); busy("rBtn", false); }
 }
+
+/* ── Вход ── */
 async function doLogin(e){
   e.preventDefault(); audioBoot();
   const login = $("#liLogin").value.trim(), pass = $("#liPass").value;
@@ -1928,7 +1913,7 @@ async function doLogin(e){
   ok = fieldError("liLogin","eLiLogin", login ? "" : "Введи логин") && ok;
   ok = fieldError("liPass","eLiPass", pass ? "" : "Введи пароль") && ok;
   if (!ok){ sfx.error(); return; }
-  busy("liBtn", true, "Вхожу…");
+  busy("liBtn", true, "Вхожу…"); armWatchdog("liBtn");
   try {
     let email = login;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(login)){
@@ -1942,9 +1927,11 @@ async function doLogin(e){
     await enterApp();
     toast("С возвращением! ✨", "ok");
   } catch(err){
+    if (/Превышено время|Failed to fetch|Сеть/i.test(String(err.message))) UI.netWarn = true;
     fieldError("liPass","eLiPass", humanError(err)); sfx.error();
-  } finally { busy("liBtn", false); }
+  } finally { disarmWatchdog(); busy("liBtn", false); }
 }
+
 async function enterApp(){
   $("#auth").hidden = true; $("#owner").hidden = true; $("#shell").hidden = false;
   $("#brandHand").innerHTML = HAND;
@@ -2010,7 +1997,7 @@ function inviteModal(){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   15 · МЕДИА В DOM · ленивое воспроизведение вне экрана
+   15 · МЕДИА В DOM
    ══════════════════════════════════════════════════════════════ */
 const videoPool = new Set();
 const mediaIO = new IntersectionObserver(entries => {
@@ -2129,16 +2116,9 @@ function renderFeed(){
   }
   $("#tab-feed").innerHTML = h; hydrate($("#tab-feed")); bindMedia($("#tab-feed"));
 }
-function plural(n, one, few, many){
-  const a = Math.abs(n) % 100, b = a % 10;
-  if (a > 10 && a < 20) return many;
-  if (b > 1 && b < 5) return few;
-  if (b === 1) return one;
-  return many;
-}
 
 /* ══════════════════════════════════════════════════════════════
-   17 · ПРОСМОТР СТОРИС · 24 часа, прогресс, автопереход
+   17 · ПРОСМОТР СТОРИС
    ══════════════════════════════════════════════════════════════ */
 let svRAF = null, svElapsed = 0, svLast = 0, svDuration = 5000, svVideo = null;
 function openStoryViewer(g){
@@ -2220,7 +2200,7 @@ function pauseStory(p){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   18 · ПОЛНОЭКРАННАЯ ЛЕНТА · свайп, стрелки, колесо
+   18 · ПОЛНОЭКРАННАЯ ЛЕНТА
    ══════════════════════════════════════════════════════════════ */
 function listOf(name){
   if (name === "profile") return profilePosts(profileOf(UI.viewProfile || S.me));
@@ -2430,7 +2410,7 @@ function editCaption(id){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   20 · ПОИСК И РЕКОМЕНДАЦИИ · премиум весит на 30% больше
+   20 · ПОИСК И РЕКОМЕНДАЦИИ
    ══════════════════════════════════════════════════════════════ */
 let recoCache = null, recoKey = "";
 function recommendations(){
@@ -2663,8 +2643,6 @@ async function renderNotifs(){
 
 /* ══════════════════════════════════════════════════════════════
    23 · ПРОФИЛЬ · ПОДПИСКИ · БЕЗЛИМИТНОЕ РЕДАКТИРОВАНИЕ
-   Имя, @username и аватар меняются сколько угодно раз:
-   никаких счётчиков, ожиданий и блокировок.
    ══════════════════════════════════════════════════════════════ */
 function profilePosts(u){
   if (!u) return [];
@@ -2679,7 +2657,6 @@ function renderProfile(){
   const mine = u.id === S.me;
   const posts = profilePosts(u);
   const premium = isPremium(u);
-  // Премиум активен → кнопки нет вообще, место пустое
   const slot = mine
     ? (premium ? '<div class="prem-slot"></div>'
       : '<div class="prem-slot"><button class="btn-prem" data-a="prem">⚡ ПОЛУЧИТЬ ПРЕМИУМ</button></div>')
@@ -2787,7 +2764,6 @@ function shareProfile(id){
     + '<div class="share-box">' + esc(text) + '</div>'
     + '<button class="btn btn-primary btn-block" data-a="copy-text" data-text="' + esc(text) + '">' + icon("copy") + ' Скопировать</button>', "share");
 }
-/* ── Настройки: живая проверка ника, безлимитная смена всего ── */
 let unameTimer = null, unameSeq = 0;
 function openSettings(){
   const u = self(); if (!u) return;
@@ -2881,7 +2857,7 @@ async function changeAvatar(file){
     const url = await API.uploadAvatar(blob);
     await API.patchProfile({ avatar_url: url });
     u.avatar_url = url;
-    if (oldUrl) removeObjects([oldUrl]);   // старый файл не копится в хранилище
+    if (oldUrl) removeObjects([oldUrl]);
     paintTopbar(); renderProfile(); openSettings();
     if (UI.tab === "feed") renderFeed();
     toast("Аватар обновлён ✨ Меняй ещё, если захочешь", "ok"); sfx.ok();
@@ -2949,8 +2925,7 @@ async function applyPromo(){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   25 · ПАНЕЛЬ ВЛАДЕЛЬЦА · SQL и диагностика
-   Обычные пользователи её не видят: только ?setup=1 или 5 нажатий.
+   25 · ПАНЕЛЬ ВЛАДЕЛЬЦА · SQL, диагностика, полный список промокодов
    ══════════════════════════════════════════════════════════════ */
 function openOwner(){
   rtStop();
@@ -2958,22 +2933,35 @@ function openOwner(){
   $("#owner").innerHTML = '<div class="ow-card">'
     + '<div class="ow-head"><div class="ow-hand">' + HAND + '</div>'
     + '<div><div class="ow-title wordmark">' + esc(APP_NAME) + '</div>'
-    + '<div class="ow-sub">Панель владельца · база, ключи, диагностика</div></div></div>'
-    + '<div class="note"><span class="ok">Ключи вшиты в файл.</span> Обычные пользователи эту панель не видят: сайт сразу открывается с регистрации. Панель открывается только по адресу с <b>?setup=1</b> или five быстрыми нажатиями по логотипу.</div>'
+    + '<div class="ow-sub">Панель владельца · база, ключи, промокоды</div></div></div>'
+    + '<div class="note"><span class="ok">Ключи вшиты в файл.</span> Обычные пользователи эту панель не видят: сайт сразу открывается с регистрации. Панель открывается только по адресу с <b>?setup=1</b> или пятью быстрыми нажатиями по логотипу.</div>'
     + '<div class="steps">'
-    + '<div class="step"><div>Supabase → <b>SQL Editor</b> → <b>New query</b> → вставь SQL ниже целиком → <b>Run</b>. Создадутся таблицы, права, триггеры (лимит 2 поста, уведомления, авто-удаление сторис через 24 ч) и бакет <code>media</code>.</div></div>'
-    + '<div class="step"><div><b>Authentication → Providers → Email</b> → выключи <b>Confirm email</b> → <b>Save</b>, чтобы вход работал сразу после регистрации.</div></div>'
+    + '<div class="step"><div>Supabase → <b>SQL Editor</b> → <b>New query</b> → вставь SQL ниже целиком → <b>Run</b>. Создадутся таблицы, права ролям, триггеры (лимит 2 поста, уведомления, авто-удаление сторис через 24 ч) и бакет <code>media</code>.</div></div>'
+    + '<div class="step"><div><b>Authentication → Sign In / Up → Email</b> → выключи <b>Confirm email</b> → <b>Save</b>, чтобы вход работал сразу после регистрации.</div></div>'
     + '<div class="step"><div>GitHub: файл должен называться ровно <code>index.html</code> и лежать в корне репозитория. Репозиторий — <b>Public</b>.</div></div>'
     + '<div class="step"><div><b>Settings → Pages</b> → Source: <b>Deploy from a branch</b> → Branch <code>main</code> / <code>root</code> → <b>Save</b>. Через 1–2 минуты появится ссылка.</div></div>'
-    + '<div class="step"><div>Нажми <b>«Проверить базу»</b>: все строки зелёные — мультиплеер работает, можно звать друзей.</div></div>'
+    + '<div class="step"><div>Регистрация висит на «Создаю…» дольше 30 с? Обычно это <b>спящий проект</b>: бесплатный тариф ставится на паузу после недели бездействия. Открой dashboard.supabase.com — если проект на паузе, нажми <b>Resume</b> и повтори. Диагностика ниже это покажет.</div></div>'
     + '</div>'
     + '<div class="code-box"><button class="btn btn-primary btn-sm code-copy" data-a="copy-sql">' + icon("copy") + ' Скопировать SQL</button><pre>' + esc(SQL) + '</pre></div>'
     + '<div id="diagBox"></div>'
     + '<div class="stack">'
     + '<button class="btn btn-primary btn-block" data-a="diag-run">' + icon("refresh") + ' Проверить базу</button>'
+    + '<button class="btn btn-ghost btn-block" data-a="promo-show">' + icon("key") + ' Показать все промокоды (800)</button>'
     + '<button class="btn btn-ghost btn-block" data-a="owner-close">' + icon("back") + ' Вернуться в приложение</button>'
     + '</div></div>';
   hydrate($("#owner")); $("#owner").scrollTop = 0;
+}
+function showPromoList(){
+  const box = $("#promoBox");
+  if (box){ box.hidden = !box.hidden; return; }
+  const wrap = document.createElement("div");
+  wrap.id = "promoBox";
+  wrap.innerHTML = '<div class="sect v">Все промокоды · 800 штук · одноразовые</div>'
+    + '<div class="promo-list thin" id="promoPre">' + esc(promoDump()) + '</div>'
+    + '<button class="btn btn-primary btn-block" data-a="copy-promo">' + icon("copy") + ' Скопировать все 800 кодов</button>';
+  const anchor = $('[data-a="promo-show"]');
+  anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+  hydrate(wrap);
 }
 const CHECKS = [
   { id:"profiles", label:"Профили и аккаунты", note:"регистрация, ники, аватарки", ic:"user", run: () => rest("profiles?select=id&limit=1") },
@@ -2984,7 +2972,7 @@ const CHECKS = [
   { id:"promo", label:"Промокоды премиума", note:"одноразовая активация", ic:"shield", run: () => rest("promo_uses?select=code&limit=1") },
   { id:"storage", label:"Хранилище медиа", note:"бакет media", ic:"image", run: async () => {
       const tok = await token();
-      const res = await fetch(base() + "/storage/v1/object/list/media", {
+      const res = await fetchT(base() + "/storage/v1/object/list/media", {
         method: "POST", headers: headers(tok),
         body: JSON.stringify({ prefix:"", limit:1, offset:0, sortBy:{ column:"name", order:"asc" } })
       });
@@ -3020,7 +3008,7 @@ async function runDiagnostics(){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   26 · СОБЫТИЯ · единая делегация
+   26 · СОБЫТИЯ
    ══════════════════════════════════════════════════════════════ */
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]");
@@ -3142,6 +3130,13 @@ document.addEventListener("click", async e => {
       else showAuth("choice");
       break;
     case "diag-run": runDiagnostics(); break;
+    case "promo-show": showPromoList(); break;
+    case "copy-promo": {
+      const ok = await copyText(promoDump());
+      toast(ok ? "Все 800 промокодов в буфере обмена" : "Не удалось скопировать", ok ? "ok" : "bad");
+      if (ok) sfx.share();
+      break;
+    }
     case "copy-sql": {
       const ok = await copyText(SQL);
       toast(ok ? "SQL скопирован — вставь в Supabase SQL Editor" : "Не удалось скопировать", ok ? "ok" : "bad");
@@ -3157,7 +3152,6 @@ document.addEventListener("click", async e => {
     }
   }
 });
-/* Клавиатурная активация ролей button на не-кнопках */
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
   const t = e.target;
@@ -3165,14 +3159,12 @@ document.addEventListener("keydown", e => {
     e.preventDefault(); t.click();
   }
 });
-/* Пять быстрых нажатий по логотипу открывают панель владельца */
 $("#brand").addEventListener("click", () => {
   const now = Date.now();
   UI.brandTaps = UI.brandTaps.filter(t => now - t < 1800);
   UI.brandTaps.push(now);
   if (UI.brandTaps.length >= 5){ UI.brandTaps = []; openOwner(); }
 });
-/* Двойной клик / двойной тап — лайк с большим сердцем */
 document.addEventListener("dblclick", e => {
   const box = e.target.closest("[data-dbl]"); if (!box) return;
   const p = postOf(box.dataset.dbl);
@@ -3189,7 +3181,6 @@ $("#fvStage").addEventListener("touchend", e => {
   }
   lastTap = now;
 });
-/* Живые поля ввода */
 let searchTimer = null;
 document.addEventListener("input", e => {
   const id = e.target.id;
@@ -3212,7 +3203,6 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => {
   if (e.target.id === "qSort"){ UI.sort = e.target.value; renderSearchResults(); }
 });
-/* Точки карусели следуют за скроллом */
 document.addEventListener("scroll", e => {
   const c = e.target;
   if (c.matches && c.matches("[data-car]")){
@@ -3221,7 +3211,6 @@ document.addEventListener("scroll", e => {
     if (dots) Array.prototype.forEach.call(dots.children, (d, k) => d.classList.toggle("on", k === i));
   }
 }, true);
-/* Файловые инпуты */
 $("#fAvaReg").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
@@ -3250,7 +3239,6 @@ $("#fPost").addEventListener("change", e => {
   addFiles(files);
 });
 $("#cForm").addEventListener("submit", e => { e.preventDefault(); sendComment(); });
-/* Клавиатура в просмотрщиках */
 document.addEventListener("keydown", e => {
   const tag = (document.activeElement && document.activeElement.tagName) || "";
   const typing = /INPUT|TEXTAREA|SELECT/.test(tag);
@@ -3272,7 +3260,6 @@ document.addEventListener("keydown", e => {
     if (e.key === " "){ e.preventDefault(); pauseStory(!UI.svPaused); }
   }
 });
-/* Колесо мыши в полноэкранной ленте */
 $("#feedViewer").addEventListener("wheel", e => {
   if (!UI.fvOpen || $("#sheet").classList.contains("on")) return;
   e.preventDefault();
@@ -3281,7 +3268,6 @@ $("#feedViewer").addEventListener("wheel", e => {
   UI.lastWheel = now;
   fvGo(e.deltaY > 0 ? 1 : -1);
 }, { passive: false });
-/* Свайпы: вертикаль листает посты, горизонталь — карусель */
 let touch = null;
 $("#fvStage").addEventListener("touchstart", e => {
   if (!UI.fvOpen || UI.fvAnim) return;
@@ -3307,18 +3293,15 @@ $("#fvStage").addEventListener("touchend", e => {
   else if (s){ s.style.transition = "transform .25s ease"; s.style.transform = "none"; }
   touch = null;
 });
-/* Удержание пальца в сторис ставит паузу */
 let holdTimer = null;
 $("#svHold").addEventListener("pointerdown", () => { holdTimer = setTimeout(() => pauseStory(true), 180); });
 ["pointerup","pointerleave","pointercancel"].forEach(ev =>
   $("#svHold").addEventListener(ev, () => { clearTimeout(holdTimer); if (UI.svPaused) pauseStory(false); }));
-/* Закрытие по подложке */
 $("#modal").addEventListener("click", e => { if (e.target === $("#modal")){ UI.confirmCb = null; closeModal(); } });
 $("#sheet").addEventListener("click", e => { if (e.target === $("#sheet")) closeComments(); });
 $("#storyViewer").addEventListener("click", e => { if (e.target === $("#storyViewer")) closeStoryViewer(); });
 $("#feedViewer").addEventListener("click", e => { if (e.target === $("#feedViewer")) closeFeedViewer(); });
 document.addEventListener("pointerdown", () => audioBoot(), { once: true });
-/* Уход со вкладки — пауза медиа; возврат — оживление и синхронизация */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden){
     $$("video").forEach(v => v.pause());
@@ -3334,7 +3317,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ══════════════════════════════════════════════════════════════
-   27 · ТАЙМЕРЫ · сторис 24 ч, лимит постов, истечение премиума
+   27 · ТАЙМЕРЫ
    ══════════════════════════════════════════════════════════════ */
 let tick = 0;
 setInterval(() => {
@@ -3368,11 +3351,10 @@ setInterval(() => {
 setInterval(() => { if (S.me && !RT.alive) syncAll(false); }, 22000);
 
 /* ══════════════════════════════════════════════════════════════
-   28 · СТАРТ · сразу регистрация, никаких мастеров настройки
+   28 · СТАРТ · экран появляется мгновенно, проверка базы фоном
    ══════════════════════════════════════════════════════════════ */
 (async function init(){
   try {
-    // Применяем название соцсети во все статические места
     document.title = APP_NAME + " — неоновая соцсеть";
     $$("[data-name-mark]").forEach(el => el.textContent = APP_NAME);
     $$("[data-name-rail]").forEach(el => el.textContent = APP_NAME);
@@ -3385,9 +3367,15 @@ setInterval(() => { if (S.me && !RT.alive) syncAll(false); }, 22000);
 
     if (/[?&]setup=1/.test(location.search)){ openOwner(); return; }
 
-    // Тихая проверка готовности базы — влияет только на подсказку владельцу
-    try { await rest("profiles?select=id&limit=1"); S.dbReady = true; }
-    catch(e){ S.dbReady = !/does not exist|42P01|schema cache/i.test(String(e.message)); }
+    /* Готовность базы проверяем НЕ блокируя интерфейс:
+       раньше этот await стоял перед показом экрана входа и
+       задерживал старт, если проект на паузе. */
+    rest("profiles?select=id&limit=1")
+      .then(() => { S.dbReady = true; })
+      .catch(e => {
+        S.dbReady = !/does not exist|42P01|schema cache/i.test(String(e.message));
+        if (S.dbReady === false && !S.me) showAuth("choice");
+      });
 
     if (SESSION){
       try { await token(); S.me = SESSION.user.id; await enterApp(); return; }
