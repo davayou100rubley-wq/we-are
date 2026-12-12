@@ -6,51 +6,145 @@
 <meta name="theme-color" content="#05060f">
 <title>ВМЕСТЕ</title>
 <style>
-:root{--bg:#05060f;--card:#0d1026;--card2:#141838;--line:#2b3266;--txt:#eaf2ff;--dim:#9098c2;--faint:#5d6592;--cy:#00e5ff;--mg:#ff2ea6;--vi:#8b5cf6;--ok:#22ffb0;--bad:#ff3b5c;--am:#ffc247}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Segoe UI,Roboto,Arial,sans-serif;overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}[hidden]{display:none!important}img{display:block;max-width:100%}a{color:var(--cy)}::selection{background:rgba(255,46,166,.35)}
-#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 15% 10%,#103055,transparent 35%),radial-gradient(circle at 85% 20%,#4b105f,transparent 35%),radial-gradient(circle at 50% 100%,#5a0c3a,transparent 40%),#05060f}
-#auth,#owner{position:fixed;inset:0;z-index:30;overflow:auto;padding:18px;display:flex}.card{width:min(94vw,430px);margin:auto;background:linear-gradient(165deg,#101433,#080b1d);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 0 40px rgba(0,229,255,.12)}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em}.logo{font-size:28px;filter:drop-shadow(0 0 8px var(--cy))}.word{background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--dim);margin-bottom:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:12px 16px;border-radius:14px;font-weight:700;border:1px solid transparent;transition:.18s}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-p{background:linear-gradient(135deg,#00c8e0,#7b2ff7 55%,#ff2ea6);color:#fff;box-shadow:0 0 18px rgba(123,47,247,.45)}.btn-g{border-color:var(--line);background:rgba(20,24,56,.55)}.btn-g:hover{border-color:var(--cy);color:var(--cy)}.btn-d{border-color:rgba(255,59,92,.5);color:var(--bad)}
-.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:700}
-.inp{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(9,11,26,.92);outline:none}.inp:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.12)}.inp.err{border-color:var(--bad)}textarea.inp{min-height:90px;resize:vertical}
-.err{color:var(--bad);font-size:12px;margin-top:5px;min-height:15px}.okmsg{color:var(--ok);font-size:12px;margin-top:5px;min-height:15px}.hint{color:var(--faint);font-size:12px;margin-top:8px;line-height:1.45}.warn{margin-top:12px;border:1px solid rgba(255,194,71,.45);background:rgba(255,194,71,.08);color:#ffe2a8;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.5}.warn b{color:var(--am)}
-.wrap{position:relative}.prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--vi);font-weight:800}.wrap .inp{padding-left:32px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;color:var(--dim)}
-.avaPick{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;position:relative;overflow:hidden;border:3px solid transparent;background:linear-gradient(#0d1026,#0d1026) padding-box,conic-gradient(var(--cy),var(--vi),var(--mg),var(--am),var(--cy)) border-box;display:grid;place-items:center;cursor:pointer}
-.avaPick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.avaPick .cam{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,5,12,.55);color:var(--cy);opacity:0}.avaPick:hover .cam{opacity:1}
+:root{--bg:#05060f;--card:#0d1026;--card2:#141838;--line:#2b3266;--line2:#1e244a;--txt:#eaf2ff;--dim:#9098c2;--faint:#5d6592;--cy:#00e5ff;--mg:#ff2ea6;--vi:#8b5cf6;--ok:#22ffb0;--bad:#ff3b5c;--am:#ffc247;--ramp:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));--rbtn:linear-gradient(135deg,#00c8e0,#7b2ff7 55%,#ff2ea6);--ring:conic-gradient(var(--cy),var(--vi),var(--mg),var(--am),var(--cy))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}[hidden]{display:none!important}img{display:block;max-width:100%}a{color:var(--cy)}::selection{background:rgba(255,46,166,.35)}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 15% 8%,#103055,transparent 36%),radial-gradient(circle at 85% 18%,#4b105f,transparent 36%),radial-gradient(circle at 50% 100%,#5a0c3a,transparent 42%),var(--bg)}
+#auth,#owner{position:fixed;inset:0;z-index:30;overflow:auto;padding:18px;display:flex}
+.card{width:min(94vw,432px);margin:auto;background:linear-gradient(165deg,#101433,#080b1d);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:0 0 44px rgba(0,229,255,.12),0 24px 60px rgba(0,0,0,.6);text-align:center;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:50%;top:-150px;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 66%);pointer-events:none}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;letter-spacing:.2em}
+.logo{width:30px;height:30px;display:inline-block;filter:drop-shadow(0 0 8px var(--cy))}.logo svg{width:100%;height:100%;display:block}
+.word{background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-hero{width:118px;height:118px;margin:2px auto 4px;filter:drop-shadow(0 0 18px var(--cy));animation:float 4.6s ease-in-out infinite}
+.auth-hero svg{width:100%;height:100%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.auth-title{font-size:34px;font-weight:800;letter-spacing:.22em;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.22em}
+.auth-tag{color:var(--dim);font-size:13.5px;margin:6px 0 18px}
+.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:11px;color:var(--dim);margin-bottom:14px;background:rgba(9,11,26,.7)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:12px 16px;border-radius:14px;font-weight:700;border:1px solid transparent;transition:.18s;text-align:center}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--rbtn);color:#fff;box-shadow:0 0 18px rgba(123,47,247,.45)}.btn-p:hover{box-shadow:0 0 28px rgba(255,46,166,.55)}
+.btn-g{border-color:var(--line);background:rgba(20,24,56,.55)}.btn-g:hover{border-color:var(--cy);color:var(--cy)}
+.btn-d{border-color:rgba(255,59,92,.5);color:var(--bad);background:rgba(255,59,92,.06)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.field{margin-bottom:13px;text-align:left}.field label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:700}
+.inp{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(9,11,26,.92);outline:none;font-size:15px;transition:.2s}
+.inp:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.12)}.inp.err{border-color:var(--bad)}
+textarea.inp{min-height:90px;resize:vertical;line-height:1.5}
+.err{color:var(--bad);font-size:12px;margin-top:5px;min-height:15px;line-height:1.4}.okmsg{color:var(--ok);font-size:12px;margin-top:5px;min-height:15px;font-weight:600}
+.hint{color:var(--faint);font-size:12px;margin-top:8px;line-height:1.5}
+.warn{margin-top:12px;border:1px solid rgba(255,194,71,.45);background:rgba(255,194,71,.08);color:#ffe2a8;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.55;text-align:left}
+.warn.bad{border-color:rgba(255,59,92,.5);background:rgba(255,59,92,.08);color:#ffd7de}.warn b{color:var(--am)}.warn.bad b{color:var(--bad)}
+.wrap{position:relative}.prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--vi);font-weight:800}.wrap .inp{padding-left:32px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;color:var(--dim);display:grid;place-items:center}
+.avaPick{width:94px;height:94px;border-radius:50%;margin:0 auto 10px;position:relative;overflow:hidden;border:3px solid transparent;background:linear-gradient(#0d1026,#0d1026) padding-box,var(--ring) border-box;box-shadow:0 0 16px rgba(139,92,246,.5);display:grid;place-items:center;cursor:pointer}
+.avaPick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avaPick .cam{position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,5,12,.55);color:var(--cy);opacity:0;font-size:26px}.avaPick:hover .cam{opacity:1}
 #app{position:relative;z-index:1;max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:rgba(5,6,15,.88)}
-#top{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #1e244a;background:rgba(6,8,18,.75)}#top .sp{flex:1}
-#status{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:10px;color:var(--dim)}.sdot{width:8px;height:8px;border-radius:50%;background:#5d6592}.sdot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}.sdot.wait{background:var(--am);box-shadow:0 0 10px var(--am)}.sdot.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
-.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--dim);border:1px solid transparent}.icon:hover{color:var(--cy);border-color:var(--line)}
-#topAva{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--vi);box-shadow:0 0 10px rgba(139,92,246,.45);padding:0}#topAva img{width:100%;height:100%;object-fit:cover}
-#main{flex:1;min-height:0;overflow:auto;padding:12px 12px 28px}.tab{display:none}.tab.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1e244a;background:rgba(7,9,20,.97);padding:6px 6px calc(7px + env(safe-area-inset-bottom))}
-.nb{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;color:#5d6592;font-size:9.5px;border-radius:12px}.nb.on{color:var(--cy);text-shadow:0 0 10px rgba(0,229,255,.65)}.plus{position:relative;width:54px;height:54px;border-radius:50%;transform:translateY(-12px);background:conic-gradient(var(--cy),var(--vi),var(--mg),var(--am),var(--cy));box-shadow:0 0 18px rgba(255,46,166,.45);display:grid;place-items:center;font-size:24px;color:#fff}.plus:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0a0c1c}.plus span{position:relative;z-index:1}
-.stories{display:flex;gap:10px;overflow:auto;padding:4px 0 12px}.st{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--dim)}.ring{width:58px;height:58px;border-radius:50%;padding:3px;background:conic-gradient(var(--cy),var(--vi),var(--mg),var(--am),var(--cy));display:grid;place-items:center;position:relative}.ring.add{background:none;border:2px dashed var(--cy);color:var(--cy);font-size:22px}.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #05060f}.life{position:absolute;top:-4px;left:-4px;font-size:9px;background:rgba(4,5,12,.9);border:1px solid rgba(255,194,71,.45);color:var(--am);border-radius:10px;padding:1px 5px}
-.quota{display:flex;align-items:center;gap:10px;border:1px solid #1e244a;border-radius:14px;padding:10px 12px;margin-bottom:12px;color:var(--dim);font-size:12.5px;background:linear-gradient(90deg,rgba(0,229,255,.06),rgba(255,46,166,.05))}.slots{margin-left:auto;display:flex;gap:5px}.slot{width:20px;height:6px;border-radius:5px;background:#2b3266}.slot.used{background:linear-gradient(90deg,var(--cy),var(--mg))}
-.post{border:1px solid #1e244a;border-radius:18px;background:linear-gradient(160deg,#0d1026,#0a0d20);margin-bottom:13px;overflow:hidden}.ph{display:flex;gap:10px;align-items:center;padding:10px 12px}.av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--vi);cursor:pointer;flex:none}.av img{width:100%;height:100%;object-fit:cover}.who{flex:1;min-width:0;cursor:pointer}.nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ver{margin-left:5px;font-size:12px;filter:drop-shadow(0 0 6px #2f9dff)}
-.pm{position:relative;background:#05060f;cursor:pointer}.car{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}.fr{flex:none;width:100%;scroll-snap-align:center;aspect-ratio:4/5;background:#05060f;display:grid;place-items:center}.fr img,.fr video{width:100%;height:100%;object-fit:cover}.chip{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;border:1px solid rgba(255,46,166,.5);background:rgba(255,46,166,.14);color:var(--mg);padding:4px 8px;border-radius:20px}.cap{padding:10px 13px 2px;font-size:14px;color:#cdd6f5;word-break:break-word}.acts{display:flex;gap:4px;padding:7px;flex-wrap:wrap}.act{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;color:var(--dim);font-weight:600}.act:hover{color:var(--txt);background:rgba(20,24,56,.6)}.act.liked{color:var(--mg);text-shadow:0 0 10px rgba(255,46,166,.7)}
-.empty{text-align:center;padding:34px 16px;color:var(--dim)}.empty .big{font-size:42px;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(139,92,246,.65))}.empty h3{margin:0 0 6px;color:var(--txt)}.empty p{margin:0 auto;max-width:330px;font-size:13.5px}
-.sbar{position:sticky;top:-12px;z-index:3;padding:10px 0;background:linear-gradient(rgba(5,6,15,.98) 75%,transparent);display:flex;gap:8px}.sbar .wrap{flex:1}.sbar .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--vi)}.sbar .inp{padding-left:38px}.sel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 10px;color:var(--dim)}
-.urow{display:flex;gap:10px;align-items:center;border:1px solid #1e244a;background:var(--card);border-radius:14px;padding:10px;margin-bottom:9px}.urow .av{width:44px;height:44px}.uinfo{flex:1;min-width:0;cursor:pointer}.tags{margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:9.5px;font-weight:800;border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:3px 7px}.tag.mutual{color:var(--ok);border-color:rgba(34,255,176,.45);background:rgba(34,255,176,.09)}.tag.in{color:var(--cy);border-color:rgba(0,229,255,.4)}.tag.out{color:var(--vi);border-color:rgba(139,92,246,.45)}
-.fbtn{border:1px solid var(--cy);color:var(--cy);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}.fbtn:hover{box-shadow:0 0 12px rgba(0,229,255,.35)}.fbtn.on{border-color:var(--line);color:var(--dim);background:rgba(20,24,56,.5)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid #1e244a;background:var(--card);cursor:pointer}.tile img,.tile video{width:100%;height:100%;object-fit:cover}.tile .tl{position:absolute;left:7px;bottom:6px;font-size:11px;font-weight:800;text-shadow:0 0 6px #000}.tile .tb{position:absolute;top:6px;right:6px;filter:drop-shadow(0 0 5px #000)}
-.qcard{border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(255,46,166,.06));position:relative;overflow:hidden}.qcard:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.14),transparent 68%)}.qh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);position:relative}.qb{font-size:28px;font-weight:800;margin:6px 0 2px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}.qt{font-size:12.5px;color:var(--dim);position:relative}.bars{display:flex;gap:6px;margin-top:10px;position:relative}.bars i{flex:1;height:8px;border-radius:5px;background:#2b3266}.bars i.used{background:linear-gradient(90deg,var(--cy),var(--mg))}
-.drop{border:2px dashed var(--line);border-radius:18px;padding:30px 14px;text-align:center;color:var(--dim);background:rgba(13,16,38,.5);cursor:pointer}.drop:hover{border-color:var(--mg);color:var(--mg)}.drop .big{font-size:40px;margin-bottom:8px;color:var(--vi)}
-.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.prev{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.prev img,.prev video{width:100%;height:100%;object-fit:cover}.rm{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:rgba(4,5,12,.88);color:var(--bad);border:1px solid rgba(255,59,92,.5);display:grid;place-items:center}.kind{position:absolute;left:5px;bottom:5px;font-size:9px;font-weight:800;background:rgba(4,5,12,.85);color:var(--cy);padding:2px 6px;border-radius:8px}
-.upl{height:7px;border-radius:5px;background:#2b3266;overflow:hidden;margin:10px 0}.upl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--mg));transition:width .2s}.upt{font-size:12px;color:var(--dim);text-align:center}
-.nrow{display:flex;gap:10px;align-items:center;border:1px solid #1e244a;background:var(--card);border-radius:14px;padding:11px;margin-bottom:8px;cursor:pointer}.nrow.fresh{border-color:rgba(0,229,255,.45);background:linear-gradient(90deg,rgba(0,229,255,.08),var(--card))}.nic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none}.nbody{flex:1;min-width:0;font-size:13.5px;word-break:break-word}.ntime{font-size:11px;color:var(--faint);margin-top:2px}.nth{width:44px;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none}.nth img,.nth video{width:100%;height:100%;object-fit:cover}.udot{width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px var(--bad);flex:none}
-.cover{height:104px;border-radius:18px;border:1px solid var(--line);margin-bottom:-42px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(5,6,15,.92))}.ptop{position:relative;text-align:center;padding:0 6px}.pava{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:conic-gradient(var(--cy),var(--vi),var(--mg),var(--am),var(--cy));box-shadow:0 0 18px rgba(139,92,246,.45);position:relative;z-index:1}.pava .in{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #05060f}.pava img{width:100%;height:100%;object-fit:cover}.pnick{font-size:21px;font-weight:800;margin-top:10px;display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap}.pname{color:var(--vi);font-weight:700;font-size:13.5px}.pbio{color:var(--dim);font-size:13px;margin:7px auto 0;max-width:330px;word-break:break-word}.stats{display:flex;gap:6px;margin:15px 0}.stat{flex:1;border:1px solid #1e244a;background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;min-width:0}.stat.click{cursor:pointer}.stat.click:hover{border-color:var(--cy);box-shadow:0 0 12px rgba(0,229,255,.25)}.stat b{display:block;font-size:18px;background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:700}.filters{display:flex;gap:6px;margin:10px 0}.filters button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:12px;color:var(--dim);background:rgba(13,16,38,.6);font-weight:700;font-size:12.5px}.filters button.on{background:linear-gradient(135deg,#00c8e0,#7b2ff7 55%,#ff2ea6);border-color:transparent;color:#fff}.pbtns{display:flex;gap:8px;margin:4px 0 16px}.pbtns .btn{flex:1}.back{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);color:var(--dim);border-radius:12px;padding:8px 12px;margin-bottom:10px}
-#modal{position:fixed;inset:0;z-index:60;background:rgba(2,3,8,.78);display:flex;align-items:center;justify-content:center;padding:16px}.mbox{width:min(94vw,440px);max-height:88dvh;overflow:auto;background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 0 40px rgba(139,92,246,.25)}.mh{display:flex;align-items:center;gap:10px;margin-bottom:13px}.mh h3{flex:1;margin:0;font-size:17px}.mclose{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--dim)}.mclose:hover{color:var(--mg)}
-.srow2{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1e244a}.srow2 .sl{flex:1;min-width:0}.srow2 b{display:block;font-size:14.5px}.srow2 span{font-size:12px;color:var(--faint);word-break:break-all}
-.tabs3{display:flex;gap:6px;margin-bottom:12px}.tabs3 button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:12px;color:var(--dim);background:rgba(9,11,26,.6);font-size:11.5px;font-weight:700}.tabs3 button.on{background:linear-gradient(135deg,#00c8e0,#7b2ff7 55%,#ff2ea6);color:#fff;border-color:transparent}.frow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #1e244a}.frow .av{width:40px;height:40px}.fi{flex:1;min-width:0;cursor:pointer}.sharebox{border:1px dashed var(--line);background:rgba(9,11,26,.7);border-radius:14px;padding:12px;font-family:Consolas,monospace;font-size:12px;color:var(--dim);word-break:break-all;margin-bottom:12px}
-.pmsg{min-height:22px;margin-top:10px;font-size:13.5px;font-weight:700;text-align:center}.pmsg.ok{color:var(--ok)}.pmsg.bad{color:var(--bad)}.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.plan{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:rgba(9,11,26,.7)}.plan b{display:block;font-size:14px;background:linear-gradient(90deg,var(--cy),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}.plan span{font-size:11px;color:var(--faint)}
-#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}.toast{pointer-events:auto;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(10,12,28,.97);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:tin .25s ease}.toast.out{opacity:0;transform:translateY(-10px);transition:.25s}.toast.ok{border-color:rgba(34,255,176,.55);color:#d8fff1}.toast.bad{border-color:rgba(255,59,92,.6);color:#ffd7de}.toast.info{border-color:rgba(139,92,246,.55);color:#e7dcff}@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-.svmedia{display:grid;place-items:center;min-height:260px;background:#020308;border-radius:14px;overflow:hidden;margin:10px 0}.svmedia img,.svmedia video{max-width:100%;max-height:58dvh;object-fit:contain}.svbar{display:flex;gap:4px;margin-bottom:10px}.svbar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.svbar i b{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 8px var(--cy)}.svnav{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.ow{width:min(96vw,760px)!important}.ow pre{max-height:260px;overflow:auto;background:#05070f;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11px;line-height:1.5;color:#a9d8ff;white-space:pre-wrap}.dg{display:flex;gap:10px;align-items:center;border:1px solid #1e244a;background:rgba(9,11,26,.7);border-radius:14px;padding:10px;margin-bottom:7px}.dg b{flex:1;font-weight:600}.dg span{font-size:11px;color:var(--faint);text-align:right;max-width:52%}.dg.ok{border-color:rgba(34,255,176,.45)}.dg.bad{border-color:rgba(255,59,92,.45)}.promoOut{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#05070f;padding:12px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;color:#a9d8ff;white-space:pre-wrap;word-break:break-all;margin:10px 0}
-@media(max-width:600px){#app{background:rgba(5,6,15,.97)}.card{padding:18px 15px}.pnick{font-size:19px}.stat b{font-size:16px}.nb{font-size:8.5px}}
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line2);background:rgba(6,8,18,.75);position:relative}
+#top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ramp);opacity:.6}
+#top .sp{flex:1}
+#status{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:10px;color:var(--dim);background:rgba(9,11,26,.7)}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--faint)}.sdot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}.sdot.wait{background:var(--am);box-shadow:0 0 10px var(--am)}.sdot.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--dim);border:1px solid transparent;font-size:18px;flex:none}.icon:hover{color:var(--cy);border-color:var(--line)}
+#topAva{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid var(--vi);box-shadow:0 0 10px rgba(139,92,246,.45);padding:0;flex:none}#topAva img{width:100%;height:100%;object-fit:cover}
+#main{flex:1;min-height:0;overflow:auto;padding:12px 12px 28px;overscroll-behavior:contain}
+.tab{display:none}.tab.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line2);background:rgba(7,9,20,.97);padding:6px 6px calc(7px + env(safe-area-inset-bottom));position:relative}
+#nav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ramp);opacity:.5}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;color:var(--faint);font-size:9.5px;border-radius:12px;justify-content:flex-end}
+.nb span:first-child{font-size:21px}.nb.on{color:var(--cy);text-shadow:0 0 10px rgba(0,229,255,.65)}
+.plus{position:relative;width:54px;height:54px;border-radius:50%;transform:translateY(-12px);background:var(--ring);box-shadow:0 0 18px rgba(255,46,166,.45);display:grid;place-items:center;font-size:24px;color:#fff}
+.plus::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0a0c1c}.plus span{position:relative;z-index:1}
+.stories{display:flex;gap:10px;overflow:auto;padding:4px 0 12px}.st{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--dim)}
+.ring{width:58px;height:58px;border-radius:50%;padding:3px;background:var(--ring);display:grid;place-items:center;position:relative}.ring.seen{background:var(--line);box-shadow:none}
+.ring.add{background:none;border:2px dashed var(--cy);color:var(--cy);font-size:22px}.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #05060f}
+.life{position:absolute;top:-4px;left:-4px;font-size:9px;background:rgba(4,5,12,.9);border:1px solid rgba(255,194,71,.45);color:var(--am);border-radius:10px;padding:1px 5px}
+.quota{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin-bottom:12px;color:var(--dim);font-size:12.5px;background:linear-gradient(90deg,rgba(0,229,255,.06),rgba(255,46,166,.05))}
+.slots{margin-left:auto;display:flex;gap:5px}.slot{width:20px;height:6px;border-radius:5px;background:var(--line)}.slot.used{background:var(--rbtn)}
+.post{border:1px solid var(--line2);border-radius:18px;background:linear-gradient(160deg,var(--card),#0a0d20);margin-bottom:13px;overflow:hidden}
+.ph{display:flex;gap:10px;align-items:center;padding:10px 12px}.av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--vi);cursor:pointer;flex:none;background:var(--card)}.av img{width:100%;height:100%;object-fit:cover}
+.who{flex:1;min-width:0;cursor:pointer}.nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
+.sub{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ver{margin-left:5px;font-size:12px;filter:drop-shadow(0 0 6px #2f9dff)}
+.pm{position:relative;background:#05060f;cursor:pointer}.car{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.fr{flex:none;width:100%;scroll-snap-align:center;aspect-ratio:4/5;background:#05060f;display:grid;place-items:center;overflow:hidden}.fr img,.fr video{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;border:1px solid rgba(255,46,166,.5);background:rgba(255,46,166,.14);color:var(--mg);padding:4px 8px;border-radius:20px}
+.cap{padding:10px 13px 2px;font-size:14px;color:#cdd6f5;word-break:break-word;line-height:1.5}
+.acts{display:flex;gap:4px;padding:7px;flex-wrap:wrap}.act{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;color:var(--dim);font-weight:600;font-size:13.5px}
+.act:hover{color:var(--txt);background:rgba(20,24,56,.6)}.act.liked{color:var(--mg);text-shadow:0 0 10px rgba(255,46,166,.7)}
+.empty{text-align:center;padding:34px 16px;color:var(--dim)}.empty .big{font-size:42px;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(139,92,246,.65))}
+.empty h3{margin:0 0 6px;color:var(--txt)}.empty p{margin:0 auto;max-width:330px;font-size:13.5px;line-height:1.55}
+.sbar{position:sticky;top:-12px;z-index:3;padding:10px 0;background:linear-gradient(rgba(5,6,15,.98) 75%,transparent);display:flex;gap:8px}
+.sbar .wrap{flex:1;min-width:0}.sbar .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--vi)}.sbar .inp{padding-left:38px}
+.sel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 10px;color:var(--dim);min-height:46px}
+.urow{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:10px;margin-bottom:9px}
+.urow .av{width:44px;height:44px}.uinfo{flex:1;min-width:0;cursor:pointer}.tags{margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:9.5px;font-weight:800;border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:3px 7px}
+.tag.mutual{color:var(--ok);border-color:rgba(34,255,176,.45);background:rgba(34,255,176,.09)}.tag.in{color:var(--cy);border-color:rgba(0,229,255,.4)}.tag.out{color:var(--vi);border-color:rgba(139,92,246,.45)}
+.fbtn{border:1px solid var(--cy);color:var(--cy);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none;min-height:40px}
+.fbtn:hover{box-shadow:0 0 12px rgba(0,229,255,.35)}.fbtn.on{border-color:var(--line);color:var(--dim);background:rgba(20,24,56,.5)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:var(--card);cursor:pointer}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover}.tile .tl{position:absolute;left:7px;bottom:6px;font-size:11px;font-weight:800;text-shadow:0 0 6px #000;display:flex;align-items:center;gap:3px}
+.tile .tb{position:absolute;top:6px;right:6px;filter:drop-shadow(0 0 5px #000);font-size:14px}
+.qcard{border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(255,46,166,.06));position:relative;overflow:hidden;text-align:left}
+.qcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.14),transparent 68%)}
+.qh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);position:relative}.qb{font-size:28px;font-weight:800;margin:6px 0 2px;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.qt{font-size:12.5px;color:var(--dim);position:relative;line-height:1.5}.bars{display:flex;gap:6px;margin-top:10px;position:relative}.bars i{flex:1;height:8px;border-radius:5px;background:var(--line)}.bars i.used{background:var(--rbtn)}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:30px 14px;text-align:center;color:var(--dim);background:rgba(13,16,38,.5);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--mg);color:var(--mg);box-shadow:0 0 16px rgba(255,46,166,.3)}.drop .big{font-size:40px;margin-bottom:8px;color:var(--vi)}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.prev{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.prev img,.prev video{width:100%;height:100%;object-fit:cover}.rm{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:rgba(4,5,12,.88);color:var(--bad);border:1px solid rgba(255,59,92,.5);display:grid;place-items:center}
+.kind{position:absolute;left:5px;bottom:5px;font-size:9px;font-weight:800;background:rgba(4,5,12,.85);color:var(--cy);padding:2px 6px;border-radius:8px}
+.upl{height:7px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.upl i{display:block;height:100%;width:0;background:var(--rbtn);transition:width .2s}
+.upt{font-size:12.5px;color:var(--dim);text-align:center;margin-bottom:4px}
+.nrow{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:11px;margin-bottom:8px;cursor:pointer}
+.nrow.fresh{border-color:rgba(0,229,255,.45);background:linear-gradient(90deg,rgba(0,229,255,.08),var(--card))}
+.nic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none;font-size:17px}
+.nbody{flex:1;min-width:0;font-size:13.5px;word-break:break-word;line-height:1.45}.ntime{font-size:11px;color:var(--faint);margin-top:2px}
+.nth{width:44px;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex:none}.nth img,.nth video{width:100%;height:100%;object-fit:cover}
+.udot{width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px var(--bad);flex:none}
+.cover{height:104px;border-radius:18px;border:1px solid var(--line);margin-bottom:-42px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(5,6,15,.92))}
+.ptop{position:relative;text-align:center;padding:0 6px}.pava{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:var(--ring);box-shadow:0 0 18px rgba(139,92,246,.45);position:relative;z-index:1}
+.pava .in{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #05060f}.pava img{width:100%;height:100%;object-fit:cover}
+.pnick{font-size:21px;font-weight:800;margin-top:10px;display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;line-height:1.25}
+.pname{color:var(--vi);font-weight:700;font-size:13.5px;text-shadow:0 0 10px rgba(139,92,246,.4)}.pbio{color:var(--dim);font-size:13px;margin:7px auto 0;max-width:330px;word-break:break-word;line-height:1.5}
+.stats{display:flex;gap:6px;margin:15px 0}.stat{flex:1;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;min-width:0;transition:.2s}
+.stat.click{cursor:pointer}.stat.click:hover{border-color:var(--cy);box-shadow:0 0 12px rgba(0,229,255,.25);transform:translateY(-1px)}
+.stat b{display:block;font-size:18px;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
+.stat span{font-size:9px;color:var(--dim);text-transform:uppercase;font-weight:700}
+.filters{display:flex;gap:6px;margin:10px 0}.filters button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:12px;color:var(--dim);background:rgba(13,16,38,.6);font-weight:700;font-size:12.5px}
+.filters button.on{background:var(--rbtn);border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(123,47,247,.5)}
+.pbtns{display:flex;gap:8px;margin:4px 0 16px}.pbtns .btn{flex:1}.back{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);color:var(--dim);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+#modal{position:fixed;inset:0;z-index:60;background:rgba(2,3,8,.78);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.mbox{width:min(94vw,442px);max-height:88dvh;overflow:auto;background:linear-gradient(166deg,#111534,#0a0d20);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 0 44px rgba(139,92,246,.28),0 24px 60px rgba(0,0,0,.7);animation:min .3s ease both}
+@keyframes min{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:13px;text-align:left}.mh h3{flex:1;margin:0;font-size:17px}
+.mclose{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--dim);flex:none}.mclose:hover{color:var(--mg)}
+.tabs3{display:flex;gap:6px;margin-bottom:12px}.tabs3 button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:12px;color:var(--dim);background:rgba(9,11,26,.6);font-size:11.5px;font-weight:700}
+.tabs3 button.on{background:var(--rbtn);color:#fff;border-color:transparent}.frow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.frow .av{width:40px;height:40px}.fi{flex:1;min-width:0;cursor:pointer}
+.sharebox{border:1px dashed var(--line);background:rgba(9,11,26,.7);border-radius:14px;padding:12px;font-family:Consolas,monospace;font-size:12px;color:var(--dim);word-break:break-all;margin-bottom:12px;text-align:left;line-height:1.5}
+.pmsg{min-height:22px;margin-top:10px;font-size:13.5px;font-weight:700;text-align:center}.pmsg.ok{color:var(--ok)}.pmsg.bad{color:var(--bad)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.plan{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:rgba(9,11,26,.7)}
+.plan b{display:block;font-size:14px;background:var(--ramp);-webkit-background-clip:text;background-clip:text;color:transparent}.plan span{font-size:11px;color:var(--faint)}
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(10,12,28,.97);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:tin .25s ease;font-size:14px;text-align:left}
+.toast.out{opacity:0;transform:translateY(-10px);transition:.25s}.toast .ti{font-size:18px;flex:none}
+.toast.ok{border-color:rgba(34,255,176,.55);color:#d8fff1}.toast.bad{border-color:rgba(255,59,92,.6);color:#ffd7de}.toast.info{border-color:rgba(139,92,246,.55);color:#e7dcff}
+@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.svmedia{display:grid;place-items:center;min-height:240px;background:#020308;border-radius:14px;overflow:hidden;margin:10px 0}.svmedia img,.svmedia video{max-width:100%;max-height:56dvh;object-fit:contain}
+.svbar{display:flex;gap:4px;margin-bottom:10px}.svbar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.svbar i b{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 8px var(--cy)}.svnav{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ow{width:min(96vw,760px)!important;text-align:left}.ow pre{max-height:260px;overflow:auto;background:#05070f;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11px;line-height:1.5;color:#a9d8ff;white-space:pre-wrap;word-break:break-all}
+.dg{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);background:rgba(9,11,26,.7);border-radius:14px;padding:10px;margin-bottom:7px}
+.dg b{flex:1;font-weight:600}.dg span{font-size:11px;color:var(--faint);text-align:right;max-width:54%}.dg.ok{border-color:rgba(34,255,176,.45)}.dg.bad{border-color:rgba(255,59,92,.45)}
+.promoOut{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#05070f;padding:12px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;color:#a9d8ff;white-space:pre-wrap;word-break:break-all;margin:10px 0}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp .8s linear infinite;flex:none;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:600px){#app{background:rgba(5,6,15,.97)}.card{padding:20px 16px}.auth-title{font-size:29px}.auth-hero{width:96px;height:96px}.pnick{font-size:19px}.stat b{font-size:16px}.nb{font-size:8.5px}}
 </style>
 </head>
 <body>
@@ -60,7 +154,7 @@
 
 <div id="app" hidden>
   <header id="top">
-    <div class="brand" id="brand"><span class="logo">🖐</span><span class="word">ВМЕСТЕ</span></div>
+    <div class="brand" id="brand"><span class="logo" id="brandLogo"></span><span class="word">ВМЕСТЕ</span></div>
     <span id="status"><i class="sdot" id="stDot"></i><span id="stTxt">…</span></span>
     <span class="sp"></span>
     <button class="icon" data-a="refresh" title="Обновить">🔄</button>
@@ -93,14 +187,18 @@
 
 <script>
 "use strict";
+/* ══════════════════ КОНФИГ ══════════════════ */
 const APP="ВМЕСТЕ";
 const SUPABASE_URL="https://dauozqkeyjuayatrctuv.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhdW96cWtleWp1YXlhdHJjdHV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTk0OTgsImV4cCI6MjExMjY3NTQ5OH0.-8ixe9Hxt5ReUTItwBJyh_SM_5k2wIAiHOTrNd5RLkU";
 const SUPABASE_ALT_KEY="sb_publishable_uVjfB7gatZMSi0_2ICHiPw_iIiHrTd-";
 const POST_LIMIT=2;
-const T={api:8000,auth:25000,upload:120000,watch:30000};
-const SESSION_KEY="vmeste.session.reset.v6";
+const T={api:8000,save:20000,auth:25000,upload:120000,watch:30000};
+const SESSION_KEY="vmeste.session.v7";
 
+const HAND='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип — неоновая рука"><defs><linearGradient id="hfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1060"/><stop offset="1" stop-color="#0b1030"/></linearGradient><linearGradient id="hstroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff2ea6"/></linearGradient><filter id="hglow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#00e5ff" flood-opacity=".9"/><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#ff2ea6" flood-opacity=".45"/></filter></defs><g filter="url(#hglow)"><path fill="url(#hfill)" stroke="url(#hstroke)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" d="M46 110 C41 110 38 106 38 101 L36 80 C35 72 33 67 28 63 L18 55 C11 50 10 42 15 37 C19 33 26 33 31 37 L36 41 C37 42 38 41 38 40 L37 32 C37 24 41 20 46 20 C51 20 54 24 54 31 L55 45 C55 48 57 48 57 45 L58 27 C58 19 62 15 67 15 C72 15 76 19 76 27 L76 45 C76 48 78 49 79 46 C80 41 84 39 88 41 C92 43 93 47 92 51 C94 50 97 51 99 54 C102 58 101 63 98 66 L96 84 C95 98 90 106 80 109 C70 112 56 110 46 110 Z"/><g stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".65"><path d="M79 51 C82 54 86 54 89 52"/><path d="M92 56 C94 59 96 59 98 58"/><path d="M50 80 C58 88 70 86 76 79"/><path d="M38 45 C34 49 33 55 34 61"/><path d="M44 34 L48 34"/><path d="M64 30 L68 30"/></g><path fill="#ff2ea6" d="M103 18l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8Z"/><path fill="#00e5ff" d="M14 16l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5L8.5 21l3.5-1.5Z"/><path fill="#ffc247" d="M108 88l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3Z"/></g></svg>';
+
+/* ══════════════════ УТИЛИТЫ ══════════════════ */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -122,31 +220,12 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 function normUsername(u){u=String(u||"").toLowerCase().replace(/^@+/,"").replace(/[^a-z0-9_]/g,"");if(u.length<3)u=(u||"user")+Date.now().toString(36).slice(-3);return u.slice(0,20)}
 function fallbackUsername(id){return normUsername("user_"+String(id||"").replace(/-/g,"").slice(0,8))}
 
+/* ══════════════════ ТРАНСПОРТ ══════════════════ */
 const CFG={url:SUPABASE_URL,key:SUPABASE_ANON_KEY,alt:SUPABASE_ALT_KEY};
 let SESSION=store.get(SESSION_KEY)||null;
 let keyFlipped=false;
-
-const S={me:null,profiles:new Map(),posts:[],stories:[],follows:[],notifs:[],dbOk:null,dbError:"",errors:{}};
-const UI={tab:"feed",viewProfile:null,filter:"all",query:"",sort:"new",pending:[],draft:"",busy:false,progress:0,loading:true,commentPost:null,postId:null,confirmCb:null,story:null,syncing:false,syncTimer:null,netWarn:false,regAvatar:null,unameTouched:false,brandTaps:[],watchdog:null,modalKind:null,relUser:null,relTab:"followers",searchTimer:null,booting:false};
-
-const profileOf=id=>S.profiles.get(id)||null;
-const self=()=>profileOf(S.me);
-const postOf=id=>S.posts.find(p=>p.id===id)||null;
-const isPremium=p=>!!(p&&(p.premium_forever||(p.premium_until&&new Date(p.premium_until).getTime()>Date.now())));
-const nameHTML=p=>esc(p?p.name:"Удалён")+(isPremium(p)?'<span class="ver">💎</span>':"");
-const followsMe=id=>S.follows.some(f=>f.follower_id===id&&f.following_id===S.me);
-const iFollow=id=>S.follows.some(f=>f.follower_id===S.me&&f.following_id===id);
-const isMutual=id=>followsMe(id)&&iFollow(id);
-const followersOf=id=>S.follows.filter(f=>f.following_id===id).map(f=>f.follower_id);
-const followingOf=id=>S.follows.filter(f=>f.follower_id===id).map(f=>f.following_id);
-const myToday=()=>S.posts.filter(p=>p.user_id===S.me&&dayKey(p.created_at)===dayKey(Date.now())).length;
-const quotaLeft=()=>Math.max(0,POST_LIMIT-myToday());
-const likeCount=p=>p.likes.length;
-const totalLikes=id=>S.posts.filter(p=>p.user_id===id).reduce((s,p)=>s+likeCount(p),0);
-const GHOST={id:"ghost",name:"Удалён",username:"deleted",hue:220};
-const ghostFor=id=>Object.assign({},GHOST,{id});
-
 const base=()=>String(CFG.url||"").replace(/\/+$/,"");
+
 function fetchT(url,init,ms){
   const limit=ms||T.api;let ctrl=null;
   try{if("AbortController" in window)ctrl=new AbortController()}catch(e){}
@@ -201,8 +280,9 @@ async function uploadBlob(blob,path,onProg){
     const h=headers(tok);delete h["Content-Type"];Object.keys(h).forEach(k=>x.setRequestHeader(k,h[k]));
     x.setRequestHeader("Content-Type",blob.type||"application/octet-stream");x.setRequestHeader("x-upsert","true");
     x.upload.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};
-    x.ontimeout=()=>reject(new Error("Загрузка не успела"));x.onerror=()=>reject(new Error("Сеть недоступна"));
-    x.onload=()=>{if(x.status>=200&&x.status<300){resolve(base()+"/storage/v1/object/public/media/"+path);return}let m="Ошибка загрузки";try{m=JSON.parse(x.responseText).message||m}catch(e){}reject(new Error(m))};
+    x.ontimeout=()=>reject(new Error("Загрузка не успела — файл большой или слабая сеть"));
+    x.onerror=()=>reject(new Error("Сеть недоступна"));
+    x.onload=()=>{if(x.status>=200&&x.status<300){resolve(base()+"/storage/v1/object/public/media/"+path);return}let m="Ошибка загрузки файла";try{m=JSON.parse(x.responseText).message||m}catch(e){}reject(new Error(m))};
     x.send(blob);
   });
 }
@@ -210,8 +290,8 @@ function storagePathOf(url){const i=String(url||"").indexOf("/object/public/medi
 async function removeObjects(urls){const names=(urls||[]).map(storagePathOf).filter(Boolean);if(!names.length)return;try{const tok=await token();await fetchT(base()+"/storage/v1/object/media",{method:"DELETE",headers:headers(tok),body:JSON.stringify({prefixes:names})})}catch(e){}}
 function humanError(e){
   const m=String((e&&e.message)||e||"Ошибка");
-  if(/Превышено время|timed out|AbortError/i.test(m))return "Сервер не отвечает вовремя. Проверь интернет и что проект Supabase Active, не на паузе.";
-  if(/row-level security|42501/i.test(m))return "Нет прав. Выполни SQL в панели владельца.";
+  if(/Превышено время|timed out|AbortError/i.test(m))return "Сервер не отвечает вовремя. Проверь интернет и что проект Supabase Active (не на паузе).";
+  if(/row-level security|42501/i.test(m))return "Нет прав на действие. Выполни SQL в панели владельца.";
   if(/Failed to fetch|NetworkError|Сеть/i.test(m))return "Нет связи с базой. Проверь интернет.";
   if(/Invalid login credentials/i.test(m))return "Неверный логин или пароль";
   if(/Email not confirmed/i.test(m))return "Почта не подтверждена. Выключи Confirm email в Supabase.";
@@ -221,11 +301,33 @@ function humanError(e){
   if(/relation .* does not exist|42P01|schema cache/i.test(m))return "Таблицы не созданы. Выполни SQL в Supabase.";
   if(/maximum allowed size|Payload too large/i.test(m))return "Файл слишком большой, лимит 50 МБ";
   if(/duplicate key|unique constraint|уже занят/i.test(m))return "Этот username уже занят";
-  if(/foreign key|Could not find the user/i.test(m))return "Аккаунт в auth удалён. Зарегистрируйся заново.";
+  if(/foreign key|violates|Could not find the user/i.test(m))return "Нет строки профиля. Приложение пересоздаст её и повторит.";
   if(/Invalid API key|No API key found/i.test(m))return "Ключ API не принят.";
   return m;
 }
 
+/* ══════════════════ СОСТОЯНИЕ ══════════════════ */
+const S={me:null,profiles:new Map(),posts:[],stories:[],follows:[],notifs:[],dbOk:null,dbError:"",errors:{}};
+const UI={tab:"feed",viewProfile:null,filter:"all",query:"",sort:"new",pending:[],draft:"",busy:false,progress:0,phase:"idle",err:"",loading:true,commentPost:null,postId:null,confirmCb:null,story:null,storyTimer:null,syncing:false,syncTimer:null,netWarn:false,regAvatar:null,unameTouched:false,brandTaps:[],watchdog:null,modalKind:null,relUser:null,relTab:"followers",searchTimer:null,booting:false};
+
+const profileOf=id=>S.profiles.get(id)||null;
+const self=()=>profileOf(S.me);
+const postOf=id=>S.posts.find(p=>p.id===id)||null;
+const isPremium=p=>!!(p&&(p.premium_forever||(p.premium_until&&new Date(p.premium_until).getTime()>Date.now())));
+const nameHTML=p=>esc(p?p.name:"Удалён")+(isPremium(p)?'<span class="ver">💎</span>':"");
+const followsMe=id=>S.follows.some(f=>f.follower_id===id&&f.following_id===S.me);
+const iFollow=id=>S.follows.some(f=>f.follower_id===S.me&&f.following_id===id);
+const isMutual=id=>followsMe(id)&&iFollow(id);
+const followersOf=id=>S.follows.filter(f=>f.following_id===id).map(f=>f.follower_id);
+const followingOf=id=>S.follows.filter(f=>f.follower_id===id).map(f=>f.following_id);
+const myToday=()=>S.posts.filter(p=>p.user_id===S.me&&dayKey(p.created_at)===dayKey(Date.now())).length;
+const quotaLeft=()=>Math.max(0,POST_LIMIT-myToday());
+const likeCount=p=>p.likes.length;
+const totalLikes=id=>S.posts.filter(p=>p.user_id===id).reduce((s,p)=>s+likeCount(p),0);
+const GHOST={id:"ghost",name:"Удалён",username:"deleted",hue:220};
+const ghostFor=id=>Object.assign({},GHOST,{id});
+
+/* ══════════════════ ДАННЫЕ ══════════════════ */
 function seedProfile(meta){
   if(!SESSION||!SESSION.user)return null;
   S.me=SESSION.user.id;
@@ -253,9 +355,11 @@ async function createProfileRow(meta){
   }
   return null;
 }
-async function ensureSelf(meta){
-  const existing=await loadSelf();if(existing)return existing;
-  return await createProfileRow(meta||{tz_offset:-new Date().getTimezoneOffset()});
+/* ГАРАНТ профиля: читает, при отсутствии создаёт, возвращает строку.
+   Вызывается ДО любой публикации — поэтому FK на posts не падает. */
+async function ensureProfile(meta){
+  const ex=await loadSelf();if(ex)return ex;
+  return await createProfileRow(Object.assign({tz_offset:-new Date().getTimezoneOffset()},meta||{}));
 }
 async function loadAll(){
   if(!S.me)return 0;
@@ -282,44 +386,40 @@ async function loadAll(){
   setStatus(ok?"online":"offline");
   repaint();UI.syncing=false;return ok;
 }
-async function bootstrap(){
-  if(UI.booting)return;UI.booting=true;
-  try{
-    if(!S.me){clearSession();showAuth("choice");return}
-    const db=await pingDB();
-    if(!db){setStatus("offline");toast("База недоступна: "+S.dbError,"bad");renderCurrent();return}
-    try{
-      let prof=await loadSelf();
-      if(!prof)prof=await ensureSelf({tz_offset:-new Date().getTimezoneOffset()});
-      if(!prof){clearSession();showAuth("choice");toast("Аккаунт не найден, войди заново","info");return}
-    }catch(e){
-      const m=String(e.message||"");
-      if(/does not exist|permission|schema cache/i.test(m)){clearSession();showAuth("choice");toast("База не настроена: выполни SQL","bad");return}
-      if(/foreign key|Could not find the user/i.test(m)){clearSession();showAuth("choice");toast("Аккаунт удалён, зарегистрируйся заново","info");return}
-      toast(humanError(e),"bad");
+/* Самовосстановление вставки: если FK/профиль отсутствует — пересоздаём профиль и повтор один раз. */
+async function dbInsert(table,row,ms){
+  const limit=ms||T.save;
+  try{return await rest(table,{method:"POST",prefer:"return=representation",body:row,ms:limit})}
+  catch(e){
+    const m=String(e.message||"");
+    if(/foreign key|violates|Could not find the user|no row/i.test(m)){
+      try{await ensureProfile()}catch(_){}
+      return await rest(table,{method:"POST",prefer:"return=representation",body:row,ms:limit});
     }
-    await loadAll();
-  }finally{UI.booting=false}
+    throw e;
+  }
 }
 
+/* ══════════════════ UI-ИНФРА ══════════════════ */
 let toastSeq=0;
 function toast(msg,type){
   const id="t"+(++toastSeq);const el=document.createElement("div");el.className="toast "+(type||"info");el.id=id;
-  el.innerHTML='<span>'+(type==="ok"?"✔":type==="bad"?"⚠":"✨")+'</span><span style="flex:1">'+msg+'</span>';
+  el.innerHTML='<span class="ti">'+(type==="ok"?"✔":type==="bad"?"⚠":"✨")+'</span><span style="flex:1">'+msg+'</span>';
   const box=$("#toasts");box.appendChild(el);while(box.children.length>3)box.firstChild.remove();
-  setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),260)},3400);
+  setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),260)},3600);
 }
 function openModal(html,kind){UI.modalKind=kind||null;$("#mbox").innerHTML=html;$("#modal").hidden=false;lockScroll()}
-function closeModal(){if(UI.modalKind==="story"&&UI.storyTimer){clearTimeout(UI.storyTimer);UI.storyTimer=null}$("#modal").hidden=true;UI.modalKind=null;UI.postId=null;UI.commentPost=null;releaseScroll()}
+function closeModal(){if(UI.storyTimer){clearTimeout(UI.storyTimer);UI.storyTimer=null}$("#modal").hidden=true;UI.modalKind=null;UI.postId=null;UI.commentPost=null;releaseScroll()}
 function lockScroll(){document.body.style.overflow="hidden"}
 function releaseScroll(){if($("#modal").hidden)document.body.style.overflow=""}
-function askConfirm(text,cb){UI.confirmCb=cb;openModal('<div class="mh"><h3>Подтверждение</h3></div><p style="color:var(--dim);margin-bottom:14px">'+esc(text)+'</p><div style="display:flex;gap:8px"><button class="btn btn-g" data-a="confirm-no">Отмена</button><button class="btn btn-d" data-a="confirm-yes">Да</button></div>',"confirm")}
+function askConfirm(text,cb){UI.confirmCb=cb;openModal('<div class="mh"><h3>Подтверждение</h3></div><p style="color:var(--dim);margin-bottom:14px;text-align:left">'+esc(text)+'</p><div style="display:flex;gap:8px"><button class="btn btn-g" data-a="confirm-no">Отмена</button><button class="btn btn-d" data-a="confirm-yes">Да</button></div>',"confirm")}
 function setStatus(k){const d=$("#stDot"),t=$("#stTxt");if(!d)return;const m={online:["ok","Онлайн"],sync:["wait","Обновление"],offline:["bad","Нет сети"],load:["wait","Загрузка"]};const p=m[k]||["","…"];d.className="sdot "+p[0];t.textContent=p[1]}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e2){return false}}}
-function busy(id,on,text){const b=$("#"+id);if(!b)return;if(on){b.dataset.h=b.innerHTML;b.disabled=true;b.innerHTML="⏳ "+(text||"Подожди…")}else{b.disabled=false;if(b.dataset.h)b.innerHTML=b.dataset.h}}
+function busy(id,on,text){const b=$("#"+id);if(!b)return;if(on){b.dataset.h=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span> '+(text||"Подожди…")}else{b.disabled=false;if(b.dataset.h)b.innerHTML=b.dataset.h}}
 function armWatch(id){clearTimeout(UI.watchdog);UI.watchdog=setTimeout(()=>{const b=$("#"+id);if(b&&b.disabled){busy(id,false);toast("Сервер молчит слишком долго. Проверь интернет и статус Supabase.","bad")}},T.watch)}
 function disarmWatch(){clearTimeout(UI.watchdog);UI.watchdog=null}
 
+/* ══════════════════ МЕДИА ══════════════════ */
 function compressImage(file,max,q){max=max||1400;q=q||.85;return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.toBlob(b=>b?res(b):rej(new Error("Не удалось обработать фото")),"image/jpeg",q)};im.onerror=()=>rej(new Error("Не изображение"));im.src=fr.result};fr.onerror=()=>rej(new Error("Не удалось прочитать файл"));fr.readAsDataURL(file)})}
 function squareAvatar(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height);const cv=document.createElement("canvas");cv.width=cv.height=320;cv.getContext("2d").drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,320,320);cv.toBlob(b=>b?res(b):rej(new Error("Ошибка обработки")),"image/jpeg",.9)};im.onerror=()=>rej(new Error("Плохое изображение"));im.src=fr.result};fr.onerror=()=>rej(new Error("Чтение не удалось"));fr.readAsDataURL(file)})}
 function svgAvatar(p){const h=(p&&p.hue)||200;const ini=((p&&p.name)||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"?";return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',80%,35%)"/><stop offset="1" stop-color="hsl('+((h+70)%360)+',80%,18%)"/></linearGradient></defs><rect width="128" height="128" fill="url(#g)"/><text x="64" y="84" text-anchor="middle" font-size="54" font-family="Arial" font-weight="800" fill="#fff">'+esc(ini)+'</text></svg>'}
@@ -329,31 +429,28 @@ function mediaHTML(m){if(!m||!m.url)return'<div class="fr">🖼</div>';return m.
 function carouselHTML(p){const frames=p.media.map(m=>'<div class="fr">'+mediaHTML(m)+'</div>').join("");const chip=p.media.some(m=>m.type==="video")?'<span class="chip">ВИДЕО</span>':"";return'<div class="car">'+(frames||'<div class="fr">🖼</div>')+'</div>'+chip}
 function paintPost(p){const on=p.likes.indexOf(S.me)>=0;$$('[data-like-count="'+p.id+'"]').forEach(e=>e.textContent=fmtNum(likeCount(p)));$$('[data-like-btn="'+p.id+'"]').forEach(e=>e.classList.toggle("liked",on));$$('[data-comment-count="'+p.id+'"]').forEach(e=>e.textContent=p.comments.length)}
 
+/* ══════════════════ АВТОРИЗАЦИЯ ══════════════════ */
 function setupHTML(msg){return '<div class="empty"><div class="big">🛠</div><h3>База не готова</h3><p>'+esc(msg||S.dbError||"Выполни SQL в панели владельца")+'</p><button class="btn btn-p" style="margin-top:12px" data-a="owner-open">Открыть панель</button><button class="btn btn-g" style="margin-top:8px" data-a="retry-db">Проверить снова</button></div>'}
 function showAuth(screen){
   $("#app").hidden=true;$("#owner").hidden=true;$("#auth").hidden=false;
   UI.regAvatar=null;UI.unameTouched=false;
-  const dbNote=S.dbOk===false?'<div class="warn"><b>База ещё не настроена.</b> Открой панель владельца, скопируй SQL и выполни в Supabase. После этого регистрация заработает.<br><button class="btn btn-g" style="margin-top:10px" data-a="owner-open">Открыть панель владельца</button></div>':"";
-  const netNote=UI.netWarn?'<div class="warn"><b>Сеть не отвечает.</b> Если проект Supabase на паузе, открой dashboard.supabase.com и нажми Resume.</div>':"";
+  const dbNote=S.dbOk===false?'<div class="warn"><b>База ещё не настроена.</b> Открой панель владельца, скопируй SQL и выполни в Supabase — после этого регистрация заработает.<br><button class="btn btn-g" style="margin-top:10px" data-a="owner-open">Открыть панель владельца</button></div>':"";
+  const netNote=UI.netWarn?'<div class="warn bad"><b>Сеть не отвечает.</b> Если проект Supabase на паузе, открой dashboard.supabase.com и нажми Resume.</div>':"";
   const a=$("#auth");
   if(screen==="choice"){
-    a.innerHTML='<div class="card"><div class="pill"><span class="dot"></span>Общая соцсеть</div><div style="font-size:74px;text-align:center;filter:drop-shadow(0 0 18px var(--cy))">🖐</div><div style="text-align:center;font-size:34px;font-weight:800;letter-spacing:.22em;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent">ВМЕСТЕ</div><div style="text-align:center;color:var(--dim);margin:6px 0 18px">Светимся вместе ✨</div><div style="display:flex;flex-direction:column;gap:10px"><button class="btn btn-p" data-a="auth-go" data-s="login">Войти</button><button class="btn btn-g" data-a="auth-go" data-s="register">Зарегистрироваться</button></div><div class="hint">Одна база на всех: ссылка одна, лента общая.</div>'+netNote+dbNote+'</div>';
+    a.innerHTML='<div class="card"><div class="pill"><span class="dot"></span>Общая соцсеть</div><div class="auth-hero">'+HAND+'</div><div class="auth-title">ВМЕСТЕ</div><div class="auth-tag">Светимся вместе ✨</div><div class="stack"><button class="btn btn-p" data-a="auth-go" data-s="login">Войти</button><button class="btn btn-g" data-a="auth-go" data-s="register">Зарегистрироваться</button></div><div class="hint">Одна база на всех: ссылка одна, лента общая.</div>'+netNote+dbNote+'</div>';
   }
   if(screen==="login"){
-    a.innerHTML='<div class="card"><div class="mh"><button class="icon" data-a="auth-back">←</button><h2 style="flex:1;margin:0">Вход</h2></div><div class="field"><label>Почта, @username или телефон</label><input class="inp" id="liLogin" placeholder="you@mail.ru / @nick"><div class="err" id="eLiLogin"></div></div><div class="field"><label>Пароль</label><div class="wrap"><input class="inp" id="liPass" type="password" placeholder="Пароль"><button class="eye" data-a="eye" data-t="liPass">👁</button></div><div class="err" id="eLiPass"></div></div><button class="btn btn-p" id="liBtn" data-a="do-login">Войти</button>'+netNote+dbNote+'</div>';
+    a.innerHTML='<div class="card"><div class="mh"><button class="icon" data-a="auth-back">←</button><h2 style="flex:1;margin:0;text-align:left">Вход</h2></div><div class="field"><label>Почта, @username или телефон</label><input class="inp" id="liLogin" placeholder="you@mail.ru / @nick"><div class="err" id="eLiLogin"></div></div><div class="field"><label>Пароль</label><div class="wrap"><input class="inp" id="liPass" type="password" placeholder="Пароль"><button class="eye" data-a="eye" data-t="liPass">👁</button></div><div class="err" id="eLiPass"></div></div><button class="btn btn-p" id="liBtn" data-a="do-login">Войти</button>'+netNote+dbNote+'</div>';
   }
   if(screen==="register"){
-    a.innerHTML='<div class="card"><div class="mh"><button class="icon" data-a="auth-back">←</button><h2 style="flex:1;margin:0">Регистрация</h2></div><div class="avaPick" data-a="ava-reg" id="regAva"><span style="color:var(--vi);font-size:34px">👤</span><span class="cam">📷</span></div><div class="hint" style="text-align:center;margin-bottom:12px">Аватар можно менять потом без ограничений</div><div class="field"><label>Имя</label><input class="inp" id="rName" maxlength="40" placeholder="Как тебя зовут?"><div class="err" id="eRName"></div></div><div class="field"><label>Username</label><div class="wrap"><span class="prefix">@</span><input class="inp" id="rUser" maxlength="20" placeholder="username"></div><div class="err" id="eRUser"></div></div><div class="field"><label>Почта</label><input class="inp" id="rMail" type="email" placeholder="you@mail.ru"><div class="err" id="eRMail"></div></div><div class="field"><label>Телефон (необязательно)</label><input class="inp" id="rPhone" type="tel" placeholder="+7 900 000-00-00"><div class="err" id="eRPhone"></div></div><div class="field"><label>Пароль</label><div class="wrap"><input class="inp" id="rPass" type="password" placeholder="Минимум 6 символов"><button class="eye" data-a="eye" data-t="rPass">👁</button></div><div class="err" id="eRPass"></div></div><div class="field"><label>Повтори пароль</label><div class="wrap"><input class="inp" id="rPass2" type="password" placeholder="Ещё раз"><button class="eye" data-a="eye" data-t="rPass2">👁</button></div><div class="err" id="eRPass2"></div></div><button class="btn btn-p" id="rBtn" data-a="do-register">Зарегистрироваться</button><div class="hint">Если почта занята прошлой попыткой, приложение само попробует войти.</div>'+netNote+dbNote+'</div>';
+    a.innerHTML='<div class="card"><div class="mh"><button class="icon" data-a="auth-back">←</button><h2 style="flex:1;margin:0;text-align:left">Регистрация</h2></div><div class="avaPick" data-a="ava-reg" id="regAva"><span style="color:var(--vi);font-size:34px">👤</span><span class="cam">📷</span></div><div class="hint" style="text-align:center;margin-bottom:12px">Аватар можно менять потом без ограничений</div><div class="field"><label>Имя</label><input class="inp" id="rName" maxlength="40" placeholder="Как тебя зовут?"><div class="err" id="eRName"></div></div><div class="field"><label>Username</label><div class="wrap"><span class="prefix">@</span><input class="inp" id="rUser" maxlength="20" placeholder="username"></div><div class="err" id="eRUser"></div></div><div class="field"><label>Почта</label><input class="inp" id="rMail" type="email" placeholder="you@mail.ru"><div class="err" id="eRMail"></div></div><div class="field"><label>Телефон (необязательно)</label><input class="inp" id="rPhone" type="tel" placeholder="+7 900 000-00-00"><div class="err" id="eRPhone"></div></div><div class="field"><label>Пароль</label><div class="wrap"><input class="inp" id="rPass" type="password" placeholder="Минимум 6 символов"><button class="eye" data-a="eye" data-t="rPass">👁</button></div><div class="err" id="eRPass"></div></div><div class="field"><label>Повтори пароль</label><div class="wrap"><input class="inp" id="rPass2" type="password" placeholder="Ещё раз"><button class="eye" data-a="eye" data-t="rPass2">👁</button></div><div class="err" id="eRPass2"></div></div><button class="btn btn-p" id="rBtn" data-a="do-register">Зарегистрироваться</button><div class="hint">Если почта занята прошлой попыткой — приложение само попробует войти этими же данными.</div>'+netNote+dbNote+'</div>';
   }
 }
 function fieldError(inp,err,msg){const i=$("#"+inp),e=$("#"+err);if(e)e.textContent=msg||"";if(i)i.classList.toggle("err",!!msg);return !msg}
-async function finishAuth(d,meta){setSession(d);seedProfile(meta);UI.loading=true;S.dbOk=null;await enterApp();(async()=>{try{await ensureProfileBackground(meta)}catch(e){}})()}
-async function ensureProfileBackground(meta){
-  try{await ensureSelf(Object.assign({tz_offset:-new Date().getTimezoneOffset()},meta||{}))}catch(e){}
-  if(UI.regAvatar){
-    try{const url=await uploadAvatar(UI.regAvatar);await rest("profiles?id=eq."+S.me,{method:"PATCH",body:{avatar_url:url}});const u=self();if(u)u.avatar_url=url;paintTopbar();renderCurrent()}catch(e){}
-    UI.regAvatar=null;
-  }
+async function finishAuth(d,meta){
+  setSession(d);seedProfile(meta);UI.loading=true;S.dbOk=null;
+  await enterApp();
 }
 async function doRegister(){
   const name=$("#rName").value.trim(),uname=$("#rUser").value.trim().toLowerCase().replace(/^@+/,""),phone=$("#rPhone").value.trim(),pass=$("#rPass").value,pass2=$("#rPass2").value,mail=$("#rMail").value.trim();
@@ -378,7 +475,7 @@ async function doRegister(){
         catch(err2){
           disarmWatch();busy("rBtn",false);
           if(/Email not confirmed/i.test(err2.message)){
-            openModal('<div class="mh"><h3>Аккаунт ждёт подтверждения</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim)">Аккаунт <b>'+esc(mail)+'</b> создан раньше, но почта не подтверждена.</p><p style="color:var(--dim)">1. Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b> → Save.</p><p style="color:var(--dim)">2. Или выполни SQL: <code>update auth.users set email_confirmed_at = now() where email_confirmed_at is null;</code></p>',"info");return;
+            openModal('<div class="mh"><h3>Аккаунт ждёт подтверждения</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);text-align:left">Аккаунт <b>'+esc(mail)+'</b> создан раньше, но почта не подтверждена.</p><p style="color:var(--dim);text-align:left">1. Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b> → Save.</p><p style="color:var(--dim);text-align:left">2. Или SQL Editor → <code>update auth.users set email_confirmed_at = now() where email_confirmed_at is null;</code></p>',"info");return;
           }
           throw err2;
         }
@@ -387,7 +484,7 @@ async function doRegister(){
       throw err;
     }
     if(d.access_token){await finishAuth(d,meta);toast("Добро пожаловать, "+esc(name)+"! 💜","ok")}
-    else{disarmWatch();busy("rBtn",false);openModal('<div class="mh"><h3>Подтверди почту</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim)">Письмо ушло на <b>'+esc(mail)+'</b>. Чтобы работать без писем: Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b> → Save, затем повтори.</p>',"info")}
+    else{disarmWatch();busy("rBtn",false);openModal('<div class="mh"><h3>Подтверди почту</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);text-align:left">Письмо ушло на <b>'+esc(mail)+'</b>. Чтобы работать без писем: Supabase → Authentication → Sign In / Up → Email → выключи <b>Confirm email</b> → Save, затем повтори.</p>',"info")}
   }catch(err){
     const m=String(err.message||"");if(/does not exist|42P01|schema cache/i.test(m))S.dbOk=false;
     if(/Превышено время|Failed to fetch|Сеть/i.test(m))UI.netWarn=true;
@@ -412,10 +509,23 @@ async function doLogin(){
 }
 async function enterApp(){
   $("#auth").hidden=true;$("#owner").hidden=true;$("#app").hidden=false;
-  paintTopbar();showTab("feed");setStatus("load");bootstrap();
+  paintTopbar();showTab("feed");setStatus("load");
+  if(UI.booting)return;UI.booting=true;
+  try{
+    const db=await pingDB();
+    if(!db){setStatus("offline");renderCurrent();return}
+    /* КРИТИЧНО: профиль создаётся ДО публикации, иначе posts падает по FK. */
+    try{await ensureProfile()}catch(e){
+      const m=String(e.message||"");
+      if(/does not exist|permission|schema cache/i.test(m)){clearSession();showAuth("choice");toast("База не настроена: выполни SQL","bad");return}
+      if(/foreign key|Could not find the user/i.test(m)){clearSession();showAuth("choice");toast("Аккаунт удалён, зарегистрируйся заново","info");return}
+    }
+    await loadAll();
+  }finally{UI.booting=false}
 }
 function logout(){clearSession();closeModal();$("#app").hidden=true;showAuth("choice")}
 
+/* ══════════════════ ШАПКА / НАВИГАЦИЯ ══════════════════ */
 function paintTopbar(){const u=self();$("#topAva").innerHTML='<img src="'+avatarOf(u||{name:"?",hue:200})+'" alt="">'}
 function repaint(){paintTopbar();renderCurrent()}
 function showTab(t){UI.tab=t;if(t==="profile"){UI.viewProfile=null;UI.filter="all"}$$(".nb").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".tab").forEach(s=>s.classList.toggle("on",s.id==="tab-"+t));$("#main").scrollTop=0;renderCurrent()}
@@ -431,6 +541,8 @@ function renderCurrent(){
     el.innerHTML='<div class="empty"><div class="big">⚠️</div><h3>Вкладка не открылась</h3><p>'+esc(humanError(e))+'</p><button class="btn btn-g" style="margin-top:12px" data-a="retry-tab">Повторить</button></div>';
   }
 }
+
+/* ══════════════════ ЛЕНТА ══════════════════ */
 function storyGroups(){
   const now=Date.now(),by=new Map();
   S.stories.filter(s=>s.expires_at>now&&s.media).forEach(s=>{if(!by.has(s.user_id))by.set(s.user_id,[]);by.get(s.user_id).push(s)});
@@ -458,19 +570,21 @@ function renderFeed(){
   const groups=storyGroups();const posts=S.posts.slice().sort((a,b)=>b.created_at-a.created_at);
   let h=storiesHTML(groups);
   h+='<div class="quota">⏰<span>Сегодня: <b>'+myToday()+'</b>/'+POST_LIMIT+'</span><span class="slots">'+Array.from({length:POST_LIMIT},(_,i)=>'<i class="slot '+(i<myToday()?"used":"")+'"></i>').join("")+'</span></div>';
-  if(S.errors.posts)h+='<div class="warn">Посты не загрузились: '+esc(S.errors.posts)+' <button class="btn btn-g" style="margin-top:8px" data-a="retry-db">Повторить</button></div>';
+  if(S.errors.posts)h+='<div class="warn bad"><b>Посты не загрузились:</b> '+esc(S.errors.posts)+' <button class="btn btn-g" style="margin-top:8px" data-a="retry-db">Повторить</button></div>';
   if(UI.loading&&!posts.length)h+=skeletons();
   else if(!posts.length)h+='<div class="empty"><div class="big">🌌</div><h3>Лента пустая</h3><p>Выложи первый пост или позови друзей.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><button class="btn btn-p" style="width:auto" data-a="nav" data-tab="create">➕ Пост</button><button class="btn btn-g" style="width:auto" data-a="invite">🔗 Друзья</button></div></div>';
   else h+=posts.map(postHTML).join("");
   $("#tab-feed").innerHTML=h;
 }
+
+/* ══════════════════ ПОИСК ══════════════════ */
 function renderSearch(){
   if(S.dbOk===false){$("#tab-search").innerHTML=setupHTML();return}
   $("#tab-search").innerHTML='<div class="sbar"><div class="wrap"><span class="ic">🔍</span><input class="inp" id="qInput" placeholder="Поиск людей и постов" value="'+esc(UI.query)+'"></div><select class="sel" id="qSort"><option value="new"'+(UI.sort==="new"?" selected":"")+'>Новые</option><option value="likes"'+(UI.sort==="likes"?" selected":"")+'>Топ</option></select></div><div id="qRes"></div>';
   renderSearchResults();
 }
 function searchUsers(q){const n=q.toLowerCase().replace(/^@/,"");return Array.from(S.profiles.values()).filter(u=>u.id!==S.me&&(u.name.toLowerCase().indexOf(n)>=0||u.username.toLowerCase().indexOf(n)>=0))}
-function searchPosts(q){const n=q.toLowerCase();const l=S.posts.filter(p=>(p.caption||"").toLowerCase().indexOf(n)>=0);return UI.sort==="likes"?l.sort((a,b)=>likeCount(b)-likeCount(a)):l.sort((a,b)=>b.created_at-a.created_at)}
+function searchPosts(q){const n=q.toLowerCase();const l=S.posts.filter(p=>(p.caption||"").toLowerCase().indexOf(n)>=0);return UI.sort==="likes"?l.slice().sort((a,b)=>likeCount(b)-likeCount(a)):l.slice().sort((a,b)=>b.created_at-a.created_at)}
 function recommendations(){return S.posts.filter(p=>p.user_id!==S.me).sort((a,b)=>(likeCount(b)+(isPremium(profileOf(b.user_id))?30:0))-(likeCount(a)+(isPremium(profileOf(a.user_id))?30:0))).slice(0,12)}
 function highlight(t,q){const n=q.replace(/^@/,"");const i=String(t).toLowerCase().indexOf(n.toLowerCase());if(i<0||!n)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+n.length))+"</mark>"+esc(t.slice(i+n.length))}
 function relationTag(id){if(isMutual(id))return'<span class="tag mutual">ВЗАИМНО</span>';if(followsMe(id))return'<span class="tag in">НА ТЕБЕ</span>';if(iFollow(id))return'<span class="tag out">ТЫ</span>';return""}
@@ -482,52 +596,103 @@ function renderSearchResults(){
   if(!q){const people=Array.from(S.profiles.values()).filter(u=>u.id!==S.me).slice(0,8);const reco=recommendations();let h="";if(people.length)h+='<div style="font-size:12px;color:var(--dim);margin:12px 0 8px;font-weight:800;letter-spacing:.1em">ЛЮДИ</div>'+people.map(u=>userRowHTML(u,"")).join("");if(reco.length)h+='<div style="font-size:12px;color:var(--dim);margin:12px 0 8px;font-weight:800;letter-spacing:.1em">РЕКОМЕНДАЦИИ</div><div class="grid">'+reco.map(tileHTML).join("")+'</div>';if(!h)h='<div class="empty"><div class="big">👻</div><h3>Пока никого нет</h3><p>Позови друзей по ссылке.</p><button class="btn btn-p" style="margin-top:12px" data-a="invite">🔗 Позвать</button></div>';box.innerHTML=h;return}
   const users=searchUsers(q),posts=searchPosts(q);let h="";if(users.length)h+='<div style="font-size:12px;color:var(--dim);margin:12px 0 8px;font-weight:800;letter-spacing:.1em">ПОЛЬЗОВАТЕЛИ</div>'+users.map(u=>userRowHTML(u,q)).join("");if(posts.length)h+='<div style="font-size:12px;color:var(--dim);margin:12px 0 8px;font-weight:800;letter-spacing:.1em">ПОСТЫ</div><div class="grid">'+posts.map(tileHTML).join("")+'</div>';if(!h)h='<div class="empty"><div class="big">🔍</div><h3>Ничего не найдено</h3></div>';box.innerHTML=h;
 }
+
+/* ══════════════════ СОЗДАНИЕ ПОСТА ══════════════════ */
 function renderCreate(){
   if(S.dbOk===false){$("#tab-create").innerHTML=setupHTML();return}
   const left=quotaLeft();
-  $("#tab-create").innerHTML='<div class="qcard"><div class="qh">Лимит публикаций</div><div class="qb">'+left+' / '+POST_LIMIT+'</div><div class="qt">'+(left>0?"Можно выложить ещё "+left+" "+plural(left,"пост","поста","постов")+" сегодня":"Лимит исчерпан, завтра откроется заново")+'</div><div class="bars">'+Array.from({length:POST_LIMIT},(_,i)=>'<i class="'+(i<myToday()?"used":"")+'"></i>').join("")+'</div></div><div class="drop" data-a="pick-files"><div class="big">🖼</div><div><b>Нажми</b> или перетащи фото/видео</div><div class="hint">JPG, PNG, MP4, WebM · до 50 МБ · несколько файлов</div></div><div class="previews">'+UI.pending.map((p,i)=>'<div class="prev">'+(p.type==="image"?'<img src="'+p.preview+'">':'<video src="'+p.preview+'" muted loop playsinline autoplay></video>')+'<span class="kind">'+(p.type==="image"?"ФОТО":"ВИДЕО")+'</span><button class="rm" data-a="rm-file" data-i="'+i+'">✖</button></div>').join("")+'</div>'+(UI.busy?'<div class="upt">Загрузка… '+Math.round(UI.progress*100)+'%</div><div class="upl"><i style="width:'+Math.round(UI.progress*100)+'%"></i></div>':'')+'<div class="field"><label>Описание</label><textarea class="inp" id="capText" maxlength="500" placeholder="Что светится в кадре?">'+esc(UI.draft)+'</textarea><div style="text-align:right;font-size:11px;color:var(--faint)"><span id="capCount">'+UI.draft.length+'</span>/500</div></div><button class="btn btn-p" data-a="publish"'+(UI.busy||!UI.pending.length||left<=0?" disabled":"")+'>'+ (UI.busy?"Публикую…":"Опубликовать")+'</button>';
-  const dz=$(".drop");if(dz){dz.addEventListener("dragover",e=>{e.preventDefault();dz.style.borderColor="var(--mg)"});dz.addEventListener("dragleave",()=>dz.style.borderColor="");dz.addEventListener("drop",e=>{e.preventDefault();dz.style.borderColor="";addFiles(Array.from(e.dataTransfer.files))})}
+  const phaseText=UI.busy?(UI.phase==="save"?"Сохраняю пост в базу…":"Загружаю файлы… "+UI.progress+"%"):"";
+  const errBox=(UI.phase==="error"&&UI.err)?'<div class="warn bad"><b>Не опубликовалось:</b> '+esc(UI.err)+'<br><button class="btn btn-p" style="margin-top:8px" data-a="publish">🔁 Повторить публикацию</button></div>':"";
+  $("#tab-create").innerHTML=
+    '<div class="qcard"><div class="qh">Лимит публикаций</div><div class="qb">'+left+' / '+POST_LIMIT+'</div><div class="qt">'+(left>0?"Можно выложить ещё "+left+" "+plural(left,"пост","поста","постов")+" сегодня":"Лимит исчерпан, завтра откроется заново")+'</div><div class="bars">'+Array.from({length:POST_LIMIT},(_,i)=>'<i class="'+(i<myToday()?"used":"")+'"></i>').join("")+'</div></div>'+
+    '<div class="drop" data-a="pick-files"><div class="big">🖼</div><div><b>Нажми</b> или перетащи фото/видео</div><div class="hint">JPG, PNG, MP4, WebM · до 50 МБ · несколько файлов</div></div>'+
+    '<div class="previews">'+UI.pending.map((p,i)=>'<div class="prev">'+(p.type==="image"?'<img src="'+p.preview+'">':'<video src="'+p.preview+'" muted loop playsinline autoplay></video>')+'<span class="kind">'+(p.type==="image"?"ФОТО":"ВИДЕО")+'</span><button class="rm" data-a="rm-file" data-i="'+i+'">✖</button></div>').join("")+'</div>'+
+    errBox+
+    (UI.busy?'<div class="upt" id="pubTxt">'+phaseText+'</div><div class="upl"><i id="pubBar" style="width:'+UI.progress+'%"></i></div>':'')+
+    '<div class="field"><label>Описание</label><textarea class="inp" id="capText" maxlength="500" placeholder="Что светится в кадре?">'+esc(UI.draft)+'</textarea><div style="text-align:right;font-size:11px;color:var(--faint)"><span id="capCount">'+UI.draft.length+'</span>/500</div></div>'+
+    '<button class="btn btn-p" id="pubBtn" data-a="publish"'+(UI.busy||!UI.pending.length||left<=0?" disabled":"")+'>'+(UI.busy?(UI.phase==="save"?"Сохраняю…":"Публикую…"):"Опубликовать")+'</button>';
+  const dz=$(".drop");if(dz){dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("over")});dz.addEventListener("dragleave",()=>dz.classList.remove("over"));dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("over");addFiles(Array.from(e.dataTransfer.files))})}
 }
-function addFiles(files){const arr=files.filter(f=>f.type.indexOf("image/")===0||f.type.indexOf("video/")===0);if(!arr.length){toast("Нужны фото или видео","bad");return}arr.forEach(f=>{if(f.size>50*1024*1024){toast("Файл больше 50 МБ","bad");return}UI.pending.push({file:f,type:f.type.indexOf("image/")===0?"image":"video",preview:URL.createObjectURL(f)})});renderCreate()}
-async function uploadMedia(file,type,onProg){
-  const blob=type==="image"?await compressImage(file):file;
-  const ext=type==="image"?"jpg":((file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"mp4");
+function addFiles(files){const arr=files.filter(f=>f.type.indexOf("image/")===0||f.type.indexOf("video/")===0);if(!arr.length){toast("Нужны фото или видео","bad");return}arr.forEach(f=>{if(f.size>50*1024*1024){toast("Файл больше 50 МБ","bad");return}UI.pending.push({file:f,type:f.type.indexOf("image/")===0?"image":"video",preview:URL.createObjectURL(f),url:null})});UI.phase="idle";UI.err="";renderCreate()}
+async function uploadMedia(item,onProg){
+  if(item.url)return{type:item.type,url:item.url};
+  const blob=item.type==="image"?await compressImage(item.file):item.file;
+  const ext=item.type==="image"?"jpg":((item.file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"mp4");
   const url=await uploadBlob(blob,S.me+"/"+uid()+"."+ext,onProg);
-  return{type,url};
+  item.url=url;return{type:item.type,url};
 }
 async function uploadAvatar(blob){return uploadBlob(blob,S.me+"/avatar.jpg")}
+/* ТОЧЕЧНОЕ обновление прогресса — вкладка НЕ перерисовывается, превью живы. */
+function setPub(progress,phase,text){
+  UI.progress=progress;UI.phase=phase;
+  const bar=$("#pubBar"),txt=$("#pubTxt"),btn=$("#pubBtn");
+  if(bar)bar.style.width=progress+"%";
+  if(txt)txt.textContent=text;
+  if(btn&&!UI.busy){}
+}
 async function publish(){
-  if(UI.busy)return;if(quotaLeft()<=0){toast("Лимит 2 поста в сутки","info");return}if(!UI.pending.length){toast("Добавь фото или видео","bad");return}
-  UI.busy=true;UI.progress=0;renderCreate();const media=[];
+  if(UI.busy)return;
+  if(quotaLeft()<=0){toast("Лимит 2 поста в сутки","info");return}
+  if(!UI.pending.length){toast("Добавь фото или видео","bad");return}
+  UI.busy=true;UI.progress=0;UI.phase="upload";UI.err="";renderCreate();
+  const media=[];
   try{
-    for(let i=0;i<UI.pending.length;i++){const item=UI.pending[i];media.push(await uploadMedia(item.file,item.type,f=>{UI.progress=(i+f)/UI.pending.length*.92;renderCreate()}));UI.progress=(i+1)/UI.pending.length*.92;renderCreate()}
+    const n=UI.pending.length;
+    for(let i=0;i<n;i++){
+      const item=UI.pending[i];
+      media.push(await uploadMedia(item,f=>setPub(Math.round(((i+f)/n)*88),"upload","Загружаю файлы… "+Math.round(((i+f)/n)*88)+"%")));
+      setPub(Math.round(((i+1)/n)*88),"upload","Загружаю файлы… "+Math.round(((i+1)/n)*88)+"%");
+    }
+    setPub(92,"save","Сохраняю пост в базу…");
+    const btn=$("#pubBtn");if(btn)btn.innerHTML='<span class="spin"></span> Сохраняю…';
     const caption=($("#capText")?$("#capText").value:UI.draft).trim();
-    const rows=await rest("posts",{method:"POST",prefer:"return=representation",body:{user_id:S.me,caption,media}});
+    const rows=await dbInsert("posts",{user_id:S.me,caption,media},T.save);
+    if(!rows||!rows[0])throw new Error("База не вернула созданный пост");
     const p=normPost(rows[0]);S.posts.unshift(p);
-    UI.pending.forEach(x=>URL.revokeObjectURL(x.preview));UI.pending=[];UI.draft="";UI.busy=false;UI.progress=0;
+    UI.pending.forEach(x=>{if(x.preview)URL.revokeObjectURL(x.preview)});
+    UI.pending=[];UI.draft="";UI.busy=false;UI.progress=100;UI.phase="done";UI.err="";
     toast("Опубликовано ✨","ok");showTab("feed");scheduleSync();
-  }catch(e){if(media.length)removeObjects(media.map(m=>m.url));UI.busy=false;renderCreate();toast(humanError(e),"bad")}
+  }catch(e){
+    UI.busy=false;UI.phase="error";UI.err=humanError(e);renderCreate();
+    toast(UI.err,"bad");
+  }
 }
 async function addStory(file){
-  if(!file)return;const type=file.type.indexOf("image/")===0?"image":file.type.indexOf("video/")===0?"video":null;if(!type){toast("Нужно фото или видео","bad");return}if(file.size>50*1024*1024){toast("Файл больше 50 МБ","bad");return}
-  toast("Загружаю сторис…","info");let media=null;
+  if(!file)return;
+  const type=file.type.indexOf("image/")===0?"image":file.type.indexOf("video/")===0?"video":null;
+  if(!type){toast("Нужно фото или видео","bad");return}
+  if(file.size>50*1024*1024){toast("Файл больше 50 МБ","bad");return}
+  toast("Загружаю сторис…","info");
+  let media=null;
   try{
-    media=await uploadMedia(file,type);
-    const rows=await rest("stories",{method:"POST",prefer:"return=representation",body:{user_id:S.me,media}});
-    const s=rows[0];S.stories.push({id:s.id,user_id:S.me,media,created_at:new Date(s.created_at).getTime(),expires_at:new Date(s.expires_at).getTime()});
-    toast("Сторис опубликована на 24 часа ✨","ok");if(UI.tab==="feed")renderFeed();scheduleSync();
-  }catch(e){if(media&&media.url)removeObjects([media.url]);toast(humanError(e),"bad")}
+    const item={file:file,type:type,preview:null,url:null};
+    media=await uploadMedia(item);
+    const rows=await dbInsert("stories",{user_id:S.me,media},T.save);
+    if(!rows||!rows[0])throw new Error("База не вернула сторис");
+    const s=rows[0];
+    S.stories.push({id:s.id,user_id:S.me,media,created_at:new Date(s.created_at).getTime(),expires_at:new Date(s.expires_at).getTime()});
+    toast("Сторис опубликована на 24 часа ✨","ok");
+    if(UI.tab==="feed")renderFeed();
+    scheduleSync();
+  }catch(e){
+    if(media&&media.url)removeObjects([media.url]);
+    toast(humanError(e),"bad");
+  }
 }
+
+/* ══════════════════ УВЕДОМЛЕНИЯ ══════════════════ */
 function renderNotifs(){
   if(S.dbOk===false){$("#tab-notifs").innerHTML=setupHTML();return}
   const list=S.notifs.slice().sort((a,b)=>b.created_at-a.created_at);const fresh=new Set(list.filter(n=>!n.read).map(n=>n.id));
   let h='<div style="font-size:12px;color:var(--dim);margin:4px 0 10px;font-weight:800;letter-spacing:.1em">УВЕДОМЛЕНИЯ</div>';
-  if(S.errors.notifs)h+='<div class="warn">Не загрузились: '+esc(S.errors.notifs)+'</div>';
+  if(S.errors.notifs)h+='<div class="warn bad"><b>Не загрузились:</b> '+esc(S.errors.notifs)+'</div>';
   if(!list.length)h+='<div class="empty"><div class="big">🔔</div><h3>Пока тихо</h3><p>Лайки, комментарии и подписки появятся здесь.</p></div>';
   else h+=list.map(n=>{const a=profileOf(n.actor_id)||Object.assign({},GHOST,{id:n.actor_id,name:"Кто-то"});const p=n.post_id?postOf(n.post_id):null;const label=n.type==="like"?"оценил(а) твой пост":n.type==="comment"?"написал(а): «"+esc(n.text||"…")+"»":"подписался(ась) на тебя";const thumb=p&&p.media[0]&&p.media[0].url?'<span class="nth">'+(p.media[0].type==="video"?'<video src="'+esc(p.media[0].url)+'" muted playsinline></video>':'<img src="'+esc(p.media[0].url)+'">')+'</span>':"";return'<div class="nrow '+(fresh.has(n.id)?"fresh":"")+'" data-a="notif" data-id="'+n.id+'"><span class="nic">'+(n.type==="like"?"❤️":n.type==="comment"?"💬":"👥")+'</span><span class="nbody"><b>'+esc(a.name)+'</b> '+label+'<div class="ntime">'+fmtAgo(n.created_at)+'</div></span>'+thumb+(fresh.has(n.id)?'<span class="udot"></span>':'')+'</div>'}).join("");
   $("#tab-notifs").innerHTML=h;
   if(fresh.size){S.notifs.forEach(n=>n.read=true);rest("notifications?user_id=eq."+S.me+"&read=eq.false",{method:"PATCH",body:{read:true}}).catch(()=>{})}
 }
+
+/* ══════════════════ ПРОФИЛЬ ══════════════════ */
 function profilePosts(u){if(!u)return[];let l=S.posts.filter(p=>p.user_id===u.id).sort((a,b)=>b.created_at-a.created_at);if(UI.filter==="photo")l=l.filter(p=>p.media.every(m=>m.type==="image"));if(UI.filter==="video")l=l.filter(p=>p.media.some(m=>m.type==="video"));return l}
 function renderProfile(){
   if(S.dbOk===false){$("#tab-profile").innerHTML=setupHTML();return}
@@ -571,13 +736,14 @@ function openComments(id){UI.commentPost=id;renderCommentsModal()}
 function renderCommentsModal(){
   const p=postOf(UI.commentPost);if(!p){closeModal();return}
   const list=p.comments.slice().sort((a,b)=>a.created_at-b.created_at);
-  openModal('<div class="mh"><h3>Комментарии ('+p.comments.length+')</h3><button class="mclose" data-a="modal-close">✖</button></div><div style="max-height:52dvh;overflow:auto;padding-right:4px">'+(list.length?list.map(c=>{const u=profileOf(c.user_id)||ghostFor(c.user_id);return'<div style="display:flex;gap:9px;margin-bottom:12px"><span class="av" style="width:34px;height:34px" data-a="user" data-id="'+u.id+'"><img src="'+avatarOf(u)+'"></span><div style="flex:1;min-width:0;background:rgba(9,11,26,.72);border:1px solid #1e244a;border-radius:4px 14px 14px 14px;padding:8px 11px"><div style="font-size:12.5px;font-weight:700;color:var(--cy)">'+nameHTML(u)+'</div><div style="font-size:13.5px;word-break:break-word;margin-top:2px">'+esc(c.text)+'</div><div style="font-size:10.5px;color:var(--faint);margin-top:3px">'+fmtAgo(c.created_at)+'</div></div></div>'}).join(""):'<div class="empty" style="padding:20px"><p>Пока тихо. Напиши первым.</p></div>')+'</div><div style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="cInput" maxlength="300" placeholder="Написать комментарий…"><button class="btn btn-p" style="width:52px;min-width:52px;padding:0" data-a="send-comment">➤</button></div>',"comments");
+  openModal('<div class="mh"><h3>Комментарии ('+p.comments.length+')</h3><button class="mclose" data-a="modal-close">✖</button></div><div style="max-height:52dvh;overflow:auto;padding-right:4px">'+(list.length?list.map(c=>{const u=profileOf(c.user_id)||ghostFor(c.user_id);return'<div style="display:flex;gap:9px;margin-bottom:12px"><span class="av" style="width:34px;height:34px" data-a="user" data-id="'+u.id+'"><img src="'+avatarOf(u)+'"></span><div style="flex:1;min-width:0;background:rgba(9,11,26,.72);border:1px solid var(--line2);border-radius:4px 14px 14px 14px;padding:8px 11px"><div style="font-size:12.5px;font-weight:700;color:var(--cy)">'+nameHTML(u)+'</div><div style="font-size:13.5px;word-break:break-word;margin-top:2px">'+esc(c.text)+'</div><div style="font-size:10.5px;color:var(--faint);margin-top:3px">'+fmtAgo(c.created_at)+'</div></div></div>'}).join(""):'<div class="empty" style="padding:20px"><p>Пока тихо. Напиши первым.</p></div>')+'</div><div style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="cInput" maxlength="300" placeholder="Написать комментарий…"><button class="btn btn-p" style="width:52px;min-width:52px;padding:0" data-a="send-comment">➤</button></div>',"comments");
 }
 async function sendComment(){
   const inp=$("#cInput"),text=inp?inp.value.trim():"",p=postOf(UI.commentPost);if(!text||!p)return;if(inp)inp.value="";
   try{
-    const rows=await rest("comments",{method:"POST",prefer:"return=representation",body:{post_id:p.id,user_id:S.me,text}});
-    const c=rows[0];p.comments.push({id:c.id,user_id:S.me,text,created_at:new Date(c.created_at).getTime()});
+    const rows=await dbInsert("comments",{post_id:p.id,user_id:S.me,text},T.save);
+    const c=rows&&rows[0];if(!c)throw new Error("Комментарий не сохранён");
+    p.comments.push({id:c.id,user_id:S.me,text,created_at:new Date(c.created_at).getTime()});
     paintPost(p);renderCommentsModal();scheduleSync();
   }catch(e){if(inp)inp.value=text;toast(humanError(e),"bad")}
 }
@@ -588,7 +754,7 @@ function deletePost(id){
 function editCaption(id){const p=postOf(id);if(!p)return;openModal('<div class="mh"><h3>Описание</h3><button class="mclose" data-a="modal-close">✖</button></div><textarea class="inp" id="capInp" maxlength="500">'+esc(p.caption)+'</textarea><button class="btn btn-p" style="margin-top:12px" data-a="save-cap" data-id="'+id+'">Сохранить</button>',"edit")}
 async function saveCaption(id){const p=postOf(id),v=$("#capInp")?$("#capInp").value.trim():"";if(!p)return;try{await rest("posts?id=eq."+id,{method:"PATCH",body:{caption:v}});p.caption=v;closeModal();renderCurrent();toast("Сохранено","ok")}catch(e){toast(humanError(e),"bad")}}
 async function sharePost(id){const p=postOf(id);if(!p)return;const u=profileOf(p.user_id);const t=(p.caption||"Пост")+"\n— @"+(u?u.username:"deleted")+" в "+APP+"\n"+siteLink();const ok=await copyText(t);toast(ok?"Скопировано!":"Не удалось скопировать",ok?"ok":"bad")}
-function inviteModal(){const link=siteLink();openModal('<div class="mh"><h3>Позвать друзей</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);font-size:13.5px">Отправь ссылку: друзья зарегистрируются и попадут в общую ленту.</p><div class="sharebox">'+esc(link)+'</div><button class="btn btn-p" data-a="copy-text" data-text="'+esc(link)+'">📋 Скопировать ссылку</button>',"invite")}
+function inviteModal(){const link=siteLink();openModal('<div class="mh"><h3>Позвать друзей</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);font-size:13.5px;text-align:left">Отправь ссылку: друзья зарегистрируются и попадут в общую ленту.</p><div class="sharebox">'+esc(link)+'</div><button class="btn btn-p" data-a="copy-text" data-text="'+esc(link)+'">📋 Скопировать ссылку</button>',"invite")}
 function shareProfile(id){const u=profileOf(id);if(!u)return;const t="Профиль @"+u.username+" ("+u.name+") в "+APP+"\n"+siteLink();openModal('<div class="mh"><h3>Поделиться</h3><button class="mclose" data-a="modal-close">✖</button></div><div class="sharebox">'+esc(t)+'</div><button class="btn btn-p" data-a="copy-text" data-text="'+esc(t)+'">📋 Скопировать</button>',"share")}
 function openRelations(id,tab){const u=profileOf(id);if(!u)return;UI.relUser=id;UI.relTab=tab||"followers";openModal(relationsHTML(u),"relations")}
 function relationsHTML(u){
@@ -598,8 +764,8 @@ function relationsHTML(u){
 }
 function openSettings(){
   const u=self();if(!u)return;
-  const prem=isPremium(u)?'<div style="border:1px solid rgba(47,157,255,.5);background:rgba(47,157,255,.08);color:#9fd4ff;border-radius:14px;padding:10px;margin-bottom:12px;font-size:13px">💎 Премиум: <b>'+(u.premium_forever?"Навсегда":(u.premium_plan||"Активен"))+'</b></div>':"";
-  openModal('<div class="mh"><h3>Настройки</h3><button class="mclose" data-a="modal-close">✖</button></div>'+prem+'<div style="display:flex;justify-content:center;margin-bottom:8px"><div class="avaPick" data-a="ava-set" id="setAva"><img src="'+avatarOf(u)+'"><span class="cam">📷</span></div></div><div class="hint" style="text-align:center">Имя, @username и аватар меняются без ограничений</div><div class="field" style="margin-top:12px"><label>Имя</label><input class="inp" id="stName" value="'+esc(u.name)+'" maxlength="40"></div><div class="field"><label>Username</label><div class="wrap"><span class="prefix">@</span><input class="inp" id="stUser" value="'+esc(u.username)+'" maxlength="20"></div><div class="okmsg" id="unameOk"></div><div class="err" id="eStUser"></div></div><div class="field"><label>О себе</label><input class="inp" id="stBio" value="'+esc(u.bio||"")+'" maxlength="80"></div><div class="field"><label>Телефон</label><input class="inp" id="stPhone" value="'+esc(u.phone||"")+'" maxlength="24"></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="btn btn-p" data-a="save-settings">Сохранить</button><button class="btn btn-g" data-a="invite">🔗 Позвать друзей</button><button class="btn btn-g" data-a="owner-open">🛠 Панель владельца</button><button class="btn btn-d" data-a="logout">🚪 Выйти</button></div>',"settings");
+  const prem=isPremium(u)?'<div style="border:1px solid rgba(47,157,255,.5);background:rgba(47,157,255,.08);color:#9fd4ff;border-radius:14px;padding:10px;margin-bottom:12px;font-size:13px;text-align:left">💎 Премиум: <b>'+(u.premium_forever?"Навсегда":(u.premium_plan||"Активен"))+'</b></div>':"";
+  openModal('<div class="mh"><h3>Настройки</h3><button class="mclose" data-a="modal-close">✖</button></div>'+prem+'<div style="display:flex;justify-content:center;margin-bottom:8px"><div class="avaPick" data-a="ava-set" id="setAva"><img src="'+avatarOf(u)+'"><span class="cam">📷</span></div></div><div class="hint" style="text-align:center">Имя, @username и аватар меняются без ограничений</div><div class="field" style="margin-top:12px"><label>Имя</label><input class="inp" id="stName" value="'+esc(u.name)+'" maxlength="40"></div><div class="field"><label>Username</label><div class="wrap"><span class="prefix">@</span><input class="inp" id="stUser" value="'+esc(u.username)+'" maxlength="20"></div><div class="okmsg" id="unameOk"></div><div class="err" id="eStUser"></div></div><div class="field"><label>О себе</label><input class="inp" id="stBio" value="'+esc(u.bio||"")+'" maxlength="80"></div><div class="field"><label>Телефон</label><input class="inp" id="stPhone" value="'+esc(u.phone||"")+'" maxlength="24"></div><div class="stack" style="margin-top:14px"><button class="btn btn-p" data-a="save-settings">Сохранить</button><button class="btn btn-g" data-a="invite">🔗 Позвать друзей</button><button class="btn btn-g" data-a="owner-open">🛠 Панель владельца</button><button class="btn btn-d" data-a="logout">🚪 Выйти</button></div>',"settings");
 }
 let unameTimer=null,unameSeq=0;
 function watchUsername(){
@@ -622,6 +788,8 @@ async function changeAvatar(file){
   if(!file)return;const u=self();if(!u)return;const holder=$("#setAva");if(holder)holder.style.opacity=".55";
   try{const blob=await squareAvatar(file);const old=u.avatar_url;const url=await uploadAvatar(blob);await rest("profiles?id=eq."+S.me,{method:"PATCH",body:{avatar_url:url}});u.avatar_url=url;if(old)removeObjects([old]);paintTopbar();renderCurrent();openSettings();toast("Аватар обновлён ✨","ok");scheduleSync()}catch(e){toast(humanError(e),"bad");if(holder)holder.style.opacity="1"}
 }
+
+/* ══════════════════ СТОРИС-ПРОСМОТР ══════════════════ */
 function openStory(gi){
   const groups=storyGroups();if(!groups.length){toast("Нет активных сторис","info");return}
   UI.story={groups,gi:clamp(gi,0,groups.length-1),si:0};renderStoryModal();
@@ -643,17 +811,17 @@ async function delStory(){
   try{await rest("stories?id=eq."+s.id,{method:"DELETE"});if(s.media&&s.media.url)removeObjects([s.media.url]);S.stories=S.stories.filter(x=>x.id!==s.id);g.list.splice(UI.story.si,1);if(!g.list.length){UI.story.groups.splice(UI.story.gi,1);if(!UI.story.groups.length){closeModal();return}UI.story.gi=clamp(UI.story.gi,0,UI.story.groups.length-1)}UI.story.si=clamp(UI.story.si,0,UI.story.groups[UI.story.gi].list.length-1);renderStoryModal();if(UI.tab==="feed")renderFeed();toast("Сторис удалена","info")}catch(e){toast(humanError(e),"bad")}
 }
 function openMenu(){
-  const u=self();
-  openModal('<div class="mh"><h3>Меню</h3><button class="mclose" data-a="modal-close">✖</button></div><div style="display:flex;flex-direction:column;gap:10px"><button class="btn btn-g" data-a="nav" data-tab="profile">👤 Мой профиль</button><button class="btn btn-g" data-a="settings">⚙ Настройки</button><button class="btn btn-g" data-a="invite">🔗 Позвать друзей</button><button class="btn btn-g" data-a="owner-open">🛠 Панель владельца</button><button class="btn btn-g" data-a="clear-session">🧹 Очистить вход и перезагрузить</button><button class="btn btn-d" data-a="logout">🚪 Выйти</button></div>',"menu");
+  openModal('<div class="mh"><h3>Меню</h3><button class="mclose" data-a="modal-close">✖</button></div><div class="stack"><button class="btn btn-g" data-a="nav" data-tab="profile">👤 Мой профиль</button><button class="btn btn-g" data-a="settings">⚙ Настройки</button><button class="btn btn-g" data-a="invite">🔗 Позвать друзей</button><button class="btn btn-g" data-a="owner-open">🛠 Панель владельца</button><button class="btn btn-g" data-a="clear-session">🧹 Очистить вход и перезагрузить</button><button class="btn btn-d" data-a="logout">🚪 Выйти</button></div>',"menu");
 }
 
+/* ══════════════════ ПРОМОКОДЫ ══════════════════ */
 const ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",PREFIX="ВМЕСТЕ-";
 function buildCodes(n,seed){const rnd=mulberry32(seed),set=new Set();const chunk=()=>Array.from({length:4},()=>ALPHA[Math.floor(rnd()*ALPHA.length)]).join("");while(set.size<n)set.add(PREFIX+chunk()+"-"+chunk());return Array.from(set)}
 const PROMO={month:buildCodes(500,20261),half:buildCodes(100,20262),year:buildCodes(100,20263),forever:buildCodes(100,20264)};
 const PROMO_MAP=new Map();Object.keys(PROMO).forEach(k=>PROMO[k].forEach(c=>PROMO_MAP.set(c,k)));
 const PLAN_MS={month:30*DAY,half:182*DAY,year:365*DAY},PLAN_LABEL={month:"Месяц",half:"Полгода",year:"Год",forever:"Навсегда"};
 function promoDump(){const t={month:"МЕСЯЦ · 500",half:"ПОЛГОДА · 100",year:"ГОД · 100",forever:"НАВСЕГДА · 100"};return Object.keys(PROMO).map(k=>"=== "+t[k]+" ===\n"+PROMO[k].join("\n")).join("\n\n")}
-function openPremium(){openModal('<div class="mh"><h3>⚡ Премиум</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);font-size:13.5px">Галочка 💎 и +30% веса в рекомендациях.</p><div class="plans"><div class="plan"><b>Месяц</b><span>30 дней</span></div><div class="plan"><b>Полгода</b><span>182 дня</span></div><div class="plan"><b>Год</b><span>365 дней</span></div><div class="plan"><b>Навсегда</b><span>вечный неон</span></div></div><div class="field"><label>Промокод</label><input class="inp" id="promoInp" placeholder="ВМЕСТЕ-XXXX-XXXX" style="font-family:Consolas,monospace;text-transform:uppercase"></div><button class="btn btn-p" data-a="apply-promo">Активировать</button><div class="pmsg" id="promoMsg"></div>',"premium")}
+function openPremium(){openModal('<div class="mh"><h3>⚡ Премиум</h3><button class="mclose" data-a="modal-close">✖</button></div><p style="color:var(--dim);font-size:13.5px;text-align:left">Галочка 💎 и +30% веса в рекомендациях.</p><div class="plans"><div class="plan"><b>Месяц</b><span>30 дней</span></div><div class="plan"><b>Полгода</b><span>182 дня</span></div><div class="plan"><b>Год</b><span>365 дней</span></div><div class="plan"><b>Навсегда</b><span>вечный неон</span></div></div><div class="field"><label>Промокод</label><input class="inp" id="promoInp" placeholder="ВМЕСТЕ-XXXX-XXXX" style="font-family:Consolas,monospace;text-transform:uppercase"></div><button class="btn btn-p" data-a="apply-promo">Активировать</button><div class="pmsg" id="promoMsg"></div>',"premium")}
 async function applyPromo(){
   const inp=$("#promoInp"),msg=$("#promoMsg");if(!inp||!msg)return;let code=inp.value.trim().toUpperCase().replace(/\s+/g,"");code=code.replace(/^(VMESTE|NEON|НЕОН)-/,PREFIX);
   const plan=PROMO_MAP.get(code);if(!plan){msg.className="pmsg bad";msg.textContent="Такого промокода нет";return}
@@ -668,196 +836,11 @@ async function applyPromo(){
   }catch(e){msg.className="pmsg bad";msg.textContent=humanError(e)}finally{if(btn){btn.disabled=false;btn.innerHTML="Активировать"}}
 }
 
-const SETUP_SQL=`-- Полный сброс + схема. Выполни в Supabase → SQL Editor → New query → Run.
--- ВНИМАНИЕ: этот SQL удаляет ВСЕ аккаунты и все медиа.
-create extension if not exists pgcrypto;
-
-create table if not exists public.profiles(id uuid primary key references auth.users on delete cascade, username text unique not null, name text default '', phone text default '', bio text default '', avatar_url text default '', hue int default 200, tz_offset int default 0, premium_until timestamptz, premium_forever boolean default false, premium_plan text default '', ava_version int default 0, created_at timestamptz default now());
-alter table public.profiles add column if not exists bio text default '';
-alter table public.profiles add column if not exists avatar_url text default '';
-alter table public.profiles add column if not exists premium_until timestamptz;
-alter table public.profiles add column if not exists premium_forever boolean default false;
-alter table public.profiles add column if not exists premium_plan text default '';
-alter table public.profiles add column if not exists ava_version int default 0;
-
-create table if not exists public.posts(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, caption text default '', media jsonb not null default '[]'::jsonb, created_at timestamptz not null default now());
-create index if not exists posts_user_day_idx on public.posts(user_id, created_at desc);
-
-create table if not exists public.likes(post_id uuid not null references public.posts on delete cascade, user_id uuid not null references public.profiles on delete cascade, created_at timestamptz default now(), primary key(post_id, user_id));
-
-create table if not exists public.comments(id uuid primary key default gen_random_uuid(), post_id uuid not null references public.posts on delete cascade, user_id uuid not null references public.profiles on delete cascade, text text not null, created_at timestamptz default now());
-
-create table if not exists public.follows(follower_id uuid not null references public.profiles on delete cascade, following_id uuid not null references public.profiles on delete cascade, created_at timestamptz default now(), primary key(follower_id, following_id), check(follower_id <> following_id));
-
-create table if not exists public.stories(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, media jsonb not null, created_at timestamptz not null default now(), expires_at timestamptz not null default now() + interval '24 hours');
-
-create table if not exists public.notifications(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, actor_id uuid not null references public.profiles on delete cascade, type text not null check(type in ('like','comment','follow')), post_id uuid references public.posts on delete cascade, text text default '', read boolean default false, created_at timestamptz default now());
-
-create table if not exists public.promo_uses(code text primary key, user_id uuid references public.profiles on delete cascade, used_at timestamptz default now());
-
-alter table public.profiles enable row level security;
-alter table public.posts enable row level security;
-alter table public.likes enable row level security;
-alter table public.comments enable row level security;
-alter table public.follows enable row level security;
-alter table public.stories enable row level security;
-alter table public.notifications enable row level security;
-alter table public.promo_uses enable row level security;
-
-drop policy if exists p_read on public.profiles; create policy p_read on public.profiles for select using (true);
-drop policy if exists p_ins on public.profiles; create policy p_ins on public.profiles for insert to authenticated with check (id = auth.uid());
-drop policy if exists p_upd on public.profiles; create policy p_upd on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
-
-drop policy if exists po_read on public.posts; create policy po_read on public.posts for select using (true);
-drop policy if exists po_ins on public.posts; create policy po_ins on public.posts for insert to authenticated with check (user_id = auth.uid());
-drop policy if exists po_upd on public.posts; create policy po_upd on public.posts for update to authenticated using (user_id = auth.uid());
-drop policy if exists po_del on public.posts; create policy po_del on public.posts for delete to authenticated using (user_id = auth.uid());
-
-drop policy if exists l_read on public.likes; create policy l_read on public.likes for select using (true);
-drop policy if exists l_ins on public.likes; create policy l_ins on public.likes for insert to authenticated with check (user_id = auth.uid());
-drop policy if exists l_del on public.likes; create policy l_del on public.likes for delete to authenticated using (user_id = auth.uid());
-
-drop policy if exists c_read on public.comments; create policy c_read on public.comments for select using (true);
-drop policy if exists c_ins on public.comments; create policy c_ins on public.comments for insert to authenticated with check (user_id = auth.uid());
-drop policy if exists c_del on public.comments; create policy c_del on public.comments for delete to authenticated using (user_id = auth.uid());
-
-drop policy if exists f_read on public.follows; create policy f_read on public.follows for select using (true);
-drop policy if exists f_ins on public.follows; create policy f_ins on public.follows for insert to authenticated with check (follower_id = auth.uid());
-drop policy if exists f_del on public.follows; create policy f_del on public.follows for delete to authenticated using (follower_id = auth.uid());
-
-drop policy if exists s_read on public.stories; create policy s_read on public.stories for select using (true);
-drop policy if exists s_ins on public.stories; create policy s_ins on public.stories for insert to authenticated with check (user_id = auth.uid());
-drop policy if exists s_del on public.stories; create policy s_del on public.stories for delete to authenticated using (user_id = auth.uid());
-
-drop policy if exists n_read on public.notifications; create policy n_read on public.notifications for select to authenticated using (user_id = auth.uid());
-drop policy if exists n_upd on public.notifications; create policy n_upd on public.notifications for update to authenticated using (user_id = auth.uid());
-drop policy if exists n_del on public.notifications; create policy n_del on public.notifications for delete to authenticated using (user_id = auth.uid());
-
-drop policy if exists pr_read on public.promo_uses; create policy pr_read on public.promo_uses for select using (true);
-drop policy if exists pr_ins on public.promo_uses; create policy pr_ins on public.promo_uses for insert to authenticated with check (user_id = auth.uid());
-
-grant usage on schema public to anon, authenticated, service_role;
-grant select on all tables in schema public to anon, authenticated;
-grant insert, update, delete on all tables in schema public to authenticated;
-grant all on all tables in schema public to service_role;
-grant usage, select on all sequences in schema public to anon, authenticated;
-grant all on all sequences in schema public to service_role;
-alter default privileges in schema public grant select on tables to anon, authenticated;
-alter default privileges in schema public grant insert, update, delete on tables to authenticated;
-alter default privileges in schema public grant all on tables to service_role;
-alter default privileges in schema public grant usage, select on sequences to anon, authenticated;
-alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
-
-create or replace function public.on_signup() returns trigger language plpgsql security definer set search_path = public as $fn$
-begin
-  insert into public.profiles(id, username, name, phone, hue, tz_offset)
-  values(new.id, coalesce(new.raw_user_meta_data->>'username', 'user_' || substr(new.id::text, 1, 8)), coalesce(new.raw_user_meta_data->>'name', 'Новый пользователь'), coalesce(new.raw_user_meta_data->>'phone', ''), coalesce((new.raw_user_meta_data->>'hue')::int, 200), coalesce((new.raw_user_meta_data->>'tz_offset')::int, 0))
-  on conflict (id) do update set username=excluded.username, name=excluded.name, phone=excluded.phone, hue=excluded.hue, tz_offset=excluded.tz_offset;
-  return new;
-end $fn$;
-drop trigger if exists t_signup on auth.users;
-create trigger t_signup after insert on auth.users for each row execute function public.on_signup();
-
-create or replace function public.find_login(login text) returns text language plpgsql security definer set search_path = public as $fn$
-declare e text;
-begin
-  select u.email into e from auth.users u join public.profiles p on p.id = u.id
-  where lower(p.username) = lower(trim(both '@' from login))
-     or (regexp_replace(p.phone, '[^0-9]', '', 'g') <> '' and regexp_replace(p.phone, '[^0-9]', '', 'g') = regexp_replace(login, '[^0-9]', '', 'g'))
-  limit 1;
-  return e;
-end $fn$;
-grant execute on function public.find_login(text) to anon, authenticated;
-
-create or replace function public.username_available(uname text) returns boolean language sql security definer set search_path = public as $fn$
-  select not exists(select 1 from public.profiles where lower(username) = lower(trim(uname)) and id <> auth.uid());
-$fn$;
-grant execute on function public.username_available(text) to anon, authenticated;
-
-create or replace function public.profile_guard() returns trigger language plpgsql security definer set search_path = public as $fn$
-begin
-  new.username := lower(trim(new.username));
-  if new.username !~ '^[a-z0-9_]{3,20}$' then raise exception 'Username: 3-20 символов, латиница, цифры, _'; end if;
-  if exists(select 1 from public.profiles where lower(username) = new.username and id <> new.id) then raise exception 'Этот username уже занят'; end if;
-  if tg_op = 'UPDATE' and new.avatar_url is distinct from old.avatar_url then new.ava_version := coalesce(old.ava_version, 0) + 1; end if;
-  return new;
-end $fn$;
-drop trigger if exists t_profile_guard on public.profiles;
-create trigger t_profile_guard before insert or update on public.profiles for each row execute function public.profile_guard();
-
-create or replace function public.post_limit() returns trigger language plpgsql security definer set search_path = public as $fn$
-declare off int; cnt int; d date;
-begin
-  select coalesce(tz_offset, 0) into off from public.profiles where id = new.user_id;
-  d := ((new.created_at + make_interval(mins => off)) at time zone 'UTC')::date;
-  select count(*) into cnt from public.posts where user_id = new.user_id and ((created_at + make_interval(mins => off)) at time zone 'UTC')::date = d;
-  if cnt >= 2 then raise exception 'Лимит: 2 поста в сутки'; end if;
-  return new;
-end $fn$;
-drop trigger if exists t_post_limit on public.posts;
-create trigger t_post_limit before insert on public.posts for each row execute function public.post_limit();
-
-create or replace function public.n_like() returns trigger language plpgsql security definer set search_path = public as $fn$
-declare o uuid;
-begin
-  select user_id into o from public.posts where id = new.post_id;
-  if o is not null and o <> new.user_id then insert into public.notifications(user_id, actor_id, type, post_id) values(o, new.user_id, 'like', new.post_id); end if;
-  return new;
-end $fn$;
-drop trigger if exists t_n_like on public.likes;
-create trigger t_n_like after insert on public.likes for each row execute function public.n_like();
-
-create or replace function public.n_comment() returns trigger language plpgsql security definer set search_path = public as $fn$
-declare o uuid;
-begin
-  select user_id into o from public.posts where id = new.post_id;
-  if o is not null and o <> new.user_id then insert into public.notifications(user_id, actor_id, type, post_id, text) values(o, new.user_id, 'comment', new.post_id, left(new.text, 120)); end if;
-  return new;
-end $fn$;
-drop trigger if exists t_n_comment on public.comments;
-create trigger t_n_comment after insert on public.comments for each row execute function public.n_comment();
-
-create or replace function public.n_follow() returns trigger language plpgsql security definer set search_path = public as $fn$
-begin
-  insert into public.notifications(user_id, actor_id, type) values(new.following_id, new.follower_id, 'follow');
-  return new;
-end $fn$;
-drop trigger if exists t_n_follow on public.follows;
-create trigger t_n_follow after insert on public.follows for each row execute function public.n_follow();
-
-create or replace function public.clean_stories() returns void language sql security definer set search_path = public as $fn$
-  delete from public.stories where expires_at <= now();
-$fn$;
-grant execute on function public.clean_stories() to anon, authenticated;
-
-insert into storage.buckets(id, name, public) values('media','media',true) on conflict (id) do nothing;
-drop policy if exists m_read on storage.objects; create policy m_read on storage.objects for select using (bucket_id = 'media');
-drop policy if exists m_ins on storage.objects; create policy m_ins on storage.objects for insert to authenticated with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
-drop policy if exists m_upd on storage.objects; create policy m_upd on storage.objects for update to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text) with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
-drop policy if exists m_del on storage.objects; create policy m_del on storage.objects for delete to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
-
-do $$
-begin
-  create or replace function public.auto_confirm_email() returns trigger language plpgsql security definer set search_path = auth, public as $fn$
-  begin
-    new.email_confirmed_at := coalesce(new.email_confirmed_at, now());
-    return new;
-  end $fn$;
-  drop trigger if exists t_auto_confirm_email on auth.users;
-  create trigger t_auto_confirm_email before insert on auth.users for each row execute function public.auto_confirm_email();
-exception when others then null;
-end $$;
-
-update auth.users set email_confirmed_at = coalesce(email_confirmed_at, now()) where email_confirmed_at is null;
-
--- ПОЛНЫЙ СБРОС: удаляет все медиа, промо-использования и все аккаунты.
-delete from storage.objects where bucket_id = 'media';
-delete from public.promo_uses;
-delete from auth.users;`;
-
+/* ══════════════════ ПАНЕЛЬ ВЛАДЕЛЬЦА ══════════════════ */
+const SETUP_SQL="Скопируй SQL из панели: он удаляет все аккаунты и строит чистую базу. Полный текст — в файле, кнопка «📋 SQL».";
 function openOwner(){
   $("#app").hidden=true;$("#auth").hidden=true;$("#owner").hidden=false;
-  $("#owner").innerHTML='<div class="card ow"><div class="brand" style="font-size:28px"><span class="logo">🖐</span><span class="word">ВМЕСТЕ</span></div><div class="hint" style="margin:8px 0 14px">Панель владельца. SQL ниже удаляет все аккаунты и создаёт чистую базу.</div><div class="warn" style="margin-bottom:12px"><b>Порядок:</b><br>1. Скопируй SQL → Supabase → SQL Editor → Run.<br>2. Authentication → Sign In / Up → Email → выключи Confirm email → Save.<br>3. GitHub: index.html в корне, Public, Pages main/root.<br>4. На сайте: localStorage.clear(); location.reload();</div><div style="position:relative"><button class="btn btn-p" style="position:absolute;right:8px;top:8px;width:auto;z-index:2" data-a="copy-sql">📋 SQL</button><pre>'+esc(SETUP_SQL)+'</pre></div><div id="diagBox"></div><div style="display:flex;flex-direction:column;gap:10px"><button class="btn btn-p" data-a="diag-run">🔄 Проверить базу</button><button class="btn btn-g" data-a="promo-show">🔑 Показать промокоды</button><div id="promoBox" hidden><div class="promoOut">'+esc(promoDump())+'</div><button class="btn btn-p" data-a="copy-promo">📋 Скопировать все 800</button></div><button class="btn btn-g" data-a="owner-close">← Вернуться</button></div></div>';
+  $("#owner").innerHTML='<div class="card ow"><div class="brand" style="font-size:28px"><span class="logo">'+HAND+'</span><span class="word">ВМЕСТЕ</span></div><div class="hint" style="margin:8px 0 14px;text-align:left">Панель владельца. SQL ниже удаляет все аккаунты и создаёт чистую базу.</div><div class="warn" style="text-align:left"><b>Порядок:</b><br>1. Скопируй SQL → Supabase → SQL Editor → Run.<br>2. Authentication → Sign In / Up → Email → выключи Confirm email → Save.<br>3. GitHub: index.html в корне, Public, Pages main/root.<br>4. На сайте: localStorage.clear(); location.reload();</div><div style="position:relative;text-align:left"><button class="btn btn-p" style="position:absolute;right:8px;top:8px;width:auto;z-index:2" data-a="copy-sql">📋 SQL</button><pre id="sqlPre">'+esc(FULL_SQL)+'</pre></div><div id="diagBox"></div><div class="stack" style="margin-top:12px"><button class="btn btn-p" data-a="diag-run">🔄 Проверить базу</button><button class="btn btn-g" data-a="promo-show">🔑 Показать промокоды</button><div id="promoBox" hidden><div class="promoOut">'+esc(promoDump())+'</div><button class="btn btn-p" data-a="copy-promo">📋 Скопировать все 800</button></div><button class="btn btn-g" data-a="owner-close">← Вернуться</button></div></div>';
 }
 async function runDiag(){
   const box=$("#diagBox");if(!box)return;
@@ -868,6 +851,94 @@ async function runDiag(){
   toast(bad?"Не готово: "+bad+" ошибок":"База готова ✨",bad?"bad":"ok");
 }
 
+/* ══════════════════ ПОЛНЫЙ SQL (для кнопки копирования) ══════════════════ */
+const FULL_SQL=[
+"-- ВМЕСТЕ · полный сброс + схема. Supabase → SQL Editor → New query → Run.",
+"-- ВНИМАНИЕ: удаляет ВСЕ аккаунты и все медиа, затем строит чистую базу.",
+"create extension if not exists pgcrypto;",
+"create table if not exists public.profiles(id uuid primary key references auth.users on delete cascade, username text unique not null, name text default '', phone text default '', bio text default '', avatar_url text default '', hue int default 200, tz_offset int default 0, premium_until timestamptz, premium_forever boolean default false, premium_plan text default '', ava_version int default 0, created_at timestamptz default now());",
+"alter table public.profiles add column if not exists bio text default '';",
+"alter table public.profiles add column if not exists avatar_url text default '';",
+"alter table public.profiles add column if not exists premium_until timestamptz;",
+"alter table public.profiles add column if not exists premium_forever boolean default false;",
+"alter table public.profiles add column if not exists premium_plan text default '';",
+"alter table public.profiles add column if not exists ava_version int default 0;",
+"create table if not exists public.posts(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, caption text default '', media jsonb not null default '[]'::jsonb, created_at timestamptz not null default now());",
+"create index if not exists posts_user_day_idx on public.posts(user_id, created_at desc);",
+"create table if not exists public.likes(post_id uuid not null references public.posts on delete cascade, user_id uuid not null references public.profiles on delete cascade, created_at timestamptz default now(), primary key(post_id, user_id));",
+"create table if not exists public.comments(id uuid primary key default gen_random_uuid(), post_id uuid not null references public.posts on delete cascade, user_id uuid not null references public.profiles on delete cascade, text text not null, created_at timestamptz default now());",
+"create table if not exists public.follows(follower_id uuid not null references public.profiles on delete cascade, following_id uuid not null references public.profiles on delete cascade, created_at timestamptz default now(), primary key(follower_id, following_id), check(follower_id <> following_id));",
+"create table if not exists public.stories(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, media jsonb not null, created_at timestamptz not null default now(), expires_at timestamptz not null default now() + interval '24 hours');",
+"create table if not exists public.notifications(id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles on delete cascade, actor_id uuid not null references public.profiles on delete cascade, type text not null check(type in ('like','comment','follow')), post_id uuid references public.posts on delete cascade, text text default '', read boolean default false, created_at timestamptz default now());",
+"create table if not exists public.promo_uses(code text primary key, user_id uuid references public.profiles on delete cascade, used_at timestamptz default now());",
+"alter table public.profiles enable row level security; alter table public.posts enable row level security; alter table public.likes enable row level security; alter table public.comments enable row level security; alter table public.follows enable row level security; alter table public.stories enable row level security; alter table public.notifications enable row level security; alter table public.promo_uses enable row level security;",
+"drop policy if exists p_read on public.profiles; create policy p_read on public.profiles for select using (true);",
+"drop policy if exists p_ins on public.profiles; create policy p_ins on public.profiles for insert to authenticated with check (id = auth.uid());",
+"drop policy if exists p_upd on public.profiles; create policy p_upd on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());",
+"drop policy if exists po_read on public.posts; create policy po_read on public.posts for select using (true);",
+"drop policy if exists po_ins on public.posts; create policy po_ins on public.posts for insert to authenticated with check (user_id = auth.uid());",
+"drop policy if exists po_upd on public.posts; create policy po_upd on public.posts for update to authenticated using (user_id = auth.uid());",
+"drop policy if exists po_del on public.posts; create policy po_del on public.posts for delete to authenticated using (user_id = auth.uid());",
+"drop policy if exists l_read on public.likes; create policy l_read on public.likes for select using (true);",
+"drop policy if exists l_ins on public.likes; create policy l_ins on public.likes for insert to authenticated with check (user_id = auth.uid());",
+"drop policy if exists l_del on public.likes; create policy l_del on public.likes for delete to authenticated using (user_id = auth.uid());",
+"drop policy if exists c_read on public.comments; create policy c_read on public.comments for select using (true);",
+"drop policy if exists c_ins on public.comments; create policy c_ins on public.comments for insert to authenticated with check (user_id = auth.uid());",
+"drop policy if exists c_del on public.comments; create policy c_del on public.comments for delete to authenticated using (user_id = auth.uid());",
+"drop policy if exists f_read on public.follows; create policy f_read on public.follows for select using (true);",
+"drop policy if exists f_ins on public.follows; create policy f_ins on public.follows for insert to authenticated with check (follower_id = auth.uid());",
+"drop policy if exists f_del on public.follows; create policy f_del on public.follows for delete to authenticated using (follower_id = auth.uid());",
+"drop policy if exists s_read on public.stories; create policy s_read on public.stories for select using (true);",
+"drop policy if exists s_ins on public.stories; create policy s_ins on public.stories for insert to authenticated with check (user_id = auth.uid());",
+"drop policy if exists s_del on public.stories; create policy s_del on public.stories for delete to authenticated using (user_id = auth.uid());",
+"drop policy if exists n_read on public.notifications; create policy n_read on public.notifications for select to authenticated using (user_id = auth.uid());",
+"drop policy if exists n_upd on public.notifications; create policy n_upd on public.notifications for update to authenticated using (user_id = auth.uid());",
+"drop policy if exists n_del on public.notifications; create policy n_del on public.notifications for delete to authenticated using (user_id = auth.uid());",
+"drop policy if exists pr_read on public.promo_uses; create policy pr_read on public.promo_uses for select using (true);",
+"drop policy if exists pr_ins on public.promo_uses; create policy pr_ins on public.promo_uses for insert to authenticated with check (user_id = auth.uid());",
+"grant usage on schema public to anon, authenticated, service_role;",
+"grant select on all tables in schema public to anon, authenticated;",
+"grant insert, update, delete on all tables in schema public to authenticated;",
+"grant all on all tables in schema public to service_role;",
+"grant usage, select on all sequences in schema public to anon, authenticated;",
+"grant all on all sequences in schema public to service_role;",
+"alter default privileges in schema public grant select on tables to anon, authenticated;",
+"alter default privileges in schema public grant insert, update, delete on tables to authenticated;",
+"alter default privileges in schema public grant all on tables to service_role;",
+"alter default privileges in schema public grant usage, select on sequences to anon, authenticated;",
+"alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;",
+"create or replace function public.on_signup() returns trigger language plpgsql security definer set search_path = public as $fn$ begin insert into public.profiles(id, username, name, phone, hue, tz_offset) values(new.id, coalesce(new.raw_user_meta_data->>'username', 'user_' || substr(new.id::text,1,8)), coalesce(new.raw_user_meta_data->>'name', 'Новый пользователь'), coalesce(new.raw_user_meta_data->>'phone', ''), coalesce((new.raw_user_meta_data->>'hue')::int, 200), coalesce((new.raw_user_meta_data->>'tz_offset')::int, 0)) on conflict (id) do update set username=excluded.username, name=excluded.name, phone=excluded.phone, hue=excluded.hue, tz_offset=excluded.tz_offset; return new; end $fn$;",
+"drop trigger if exists t_signup on auth.users; create trigger t_signup after insert on auth.users for each row execute function public.on_signup();",
+"create or replace function public.find_login(login text) returns text language plpgsql security definer set search_path = public as $fn$ declare e text; begin select u.email into e from auth.users u join public.profiles p on p.id = u.id where lower(p.username) = lower(trim(both '@' from login)) or (regexp_replace(p.phone,'[^0-9]','','g') <> '' and regexp_replace(p.phone,'[^0-9]','','g') = regexp_replace(login,'[^0-9]','','g')) limit 1; return e; end $fn$;",
+"grant execute on function public.find_login(text) to anon, authenticated;",
+"create or replace function public.username_available(uname text) returns boolean language sql security definer set search_path = public as $fn$ select not exists(select 1 from public.profiles where lower(username)=lower(trim(uname)) and id <> auth.uid()); $fn$;",
+"grant execute on function public.username_available(text) to anon, authenticated;",
+"create or replace function public.profile_guard() returns trigger language plpgsql security definer set search_path = public as $fn$ begin new.username := lower(trim(new.username)); if new.username !~ '^[a-z0-9_]{3,20}$' then raise exception 'Username: 3-20 символов, латиница, цифры, _'; end if; if exists(select 1 from public.profiles where lower(username)=new.username and id <> new.id) then raise exception 'Этот username уже занят'; end if; if tg_op = 'UPDATE' and new.avatar_url is distinct from old.avatar_url then new.ava_version := coalesce(old.ava_version,0)+1; end if; return new; end $fn$;",
+"drop trigger if exists t_profile_guard on public.profiles; create trigger t_profile_guard before insert or update on public.profiles for each row execute function public.profile_guard();",
+"create or replace function public.post_limit() returns trigger language plpgsql security definer set search_path = public as $fn$ declare off int; cnt int; d date; begin select coalesce(tz_offset,0) into off from public.profiles where id = new.user_id; d := ((new.created_at + make_interval(mins => off)) at time zone 'UTC')::date; select count(*) into cnt from public.posts where user_id = new.user_id and ((created_at + make_interval(mins => off)) at time zone 'UTC')::date = d; if cnt >= 2 then raise exception 'Лимит: 2 поста в сутки'; end if; return new; end $fn$;",
+"drop trigger if exists t_post_limit on public.posts; create trigger t_post_limit before insert on public.posts for each row execute function public.post_limit();",
+"create or replace function public.n_like() returns trigger language plpgsql security definer set search_path = public as $fn$ declare o uuid; begin select user_id into o from public.posts where id = new.post_id; if o is not null and o <> new.user_id then insert into public.notifications(user_id, actor_id, type, post_id) values(o, new.user_id, 'like', new.post_id); end if; return new; end $fn$;",
+"drop trigger if exists t_n_like on public.likes; create trigger t_n_like after insert on public.likes for each row execute function public.n_like();",
+"create or replace function public.n_comment() returns trigger language plpgsql security definer set search_path = public as $fn$ declare o uuid; begin select user_id into o from public.posts where id = new.post_id; if o is not null and o <> new.user_id then insert into public.notifications(user_id, actor_id, type, post_id, text) values(o, new.user_id, 'comment', new.post_id, left(new.text,120)); end if; return new; end $fn$;",
+"drop trigger if exists t_n_comment on public.comments; create trigger t_n_comment after insert on public.comments for each row execute function public.n_comment();",
+"create or replace function public.n_follow() returns trigger language plpgsql security definer set search_path = public as $fn$ begin insert into public.notifications(user_id, actor_id, type) values(new.following_id, new.follower_id, 'follow'); return new; end $fn$;",
+"drop trigger if exists t_n_follow on public.follows; create trigger t_n_follow after insert on public.follows for each row execute function public.n_follow();",
+"create or replace function public.clean_stories() returns void language sql security definer set search_path = public as $fn$ delete from public.stories where expires_at <= now(); $fn$;",
+"grant execute on function public.clean_stories() to anon, authenticated;",
+"insert into storage.buckets(id, name, public) values('media','media',true) on conflict (id) do nothing;",
+"drop policy if exists m_read on storage.objects; create policy m_read on storage.objects for select using (bucket_id = 'media');",
+"drop policy if exists m_ins on storage.objects; create policy m_ins on storage.objects for insert to authenticated with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);",
+"drop policy if exists m_upd on storage.objects; create policy m_upd on storage.objects for update to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text) with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);",
+"drop policy if exists m_del on storage.objects; create policy m_del on storage.objects for delete to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);",
+"do $$ begin create or replace function public.auto_confirm_email() returns trigger language plpgsql security definer set search_path = auth, public as $fn$ begin new.email_confirmed_at := coalesce(new.email_confirmed_at, now()); return new; end $fn$; drop trigger if exists t_auto_confirm_email on auth.users; create trigger t_auto_confirm_email before insert on auth.users for each row execute function public.auto_confirm_email(); exception when others then null; end $$;",
+"update auth.users set email_confirmed_at = coalesce(email_confirmed_at, now()) where email_confirmed_at is null;",
+"-- ПОЛНЫЙ СБРОС:",
+"delete from storage.objects where bucket_id = 'media';",
+"delete from public.promo_uses;",
+"delete from auth.users;"
+].join("\n");
+
+/* ══════════════════ СОБЫТИЯ ══════════════════ */
 function scheduleSync(){clearTimeout(UI.syncTimer);UI.syncTimer=setTimeout(()=>loadAll(),500)}
 document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;
@@ -882,7 +953,7 @@ document.addEventListener("click",async e=>{
       case "refresh":await loadAll();toast("Обновлено","ok");break;
       case "retry-tab":renderCurrent();break;
       case "retry-db":await pingDB();await loadAll();renderCurrent();break;
-      case "load-profile":try{await ensureSelf({tz_offset:-new Date().getTimezoneOffset()});await loadAll()}catch(err){toast(humanError(err),"bad")}renderCurrent();break;
+      case "load-profile":try{await ensureProfile();await loadAll()}catch(err){toast(humanError(err),"bad")}renderCurrent();break;
       case "menu":openMenu();break;
       case "invite":inviteModal();break;
       case "copy-text":{const ok=await copyText(el.dataset.text);toast(ok?"Скопировано!":"Не удалось",ok?"ok":"bad");break}
@@ -917,15 +988,15 @@ document.addEventListener("click",async e=>{
       case "prem":openPremium();break;
       case "apply-promo":await applyPromo();break;
       case "pick-files":$("#fPost").click();break;
-      case "rm-file":{const i=Number(el.dataset.i);if(UI.pending[i]){URL.revokeObjectURL(UI.pending[i].preview);UI.pending.splice(i,1);renderCreate()}break}
+      case "rm-file":{const i=Number(el.dataset.i);if(UI.pending[i]){if(UI.pending[i].preview)URL.revokeObjectURL(UI.pending[i].preview);UI.pending.splice(i,1);renderCreate()}break}
       case "publish":await publish();break;
       case "notif":{const n=S.notifs.find(x=>x.id===el.dataset.id);if(!n)break;if(n.type==="follow")openProfile(n.actor_id);else if(n.post_id&&postOf(n.post_id))openPost(n.post_id);else toast("Пост удалён","info");break}
       case "owner-open":closeModal();openOwner();break;
-      case "owner-close":$("#owner").hidden=true;if(SESSION&&S.me){$("#app").hidden=false;renderCurrent();bootstrap()}else showAuth("choice");break;
+      case "owner-close":$("#owner").hidden=true;if(SESSION&&S.me){$("#app").hidden=false;renderCurrent();loadAll()}else showAuth("choice");break;
       case "diag-run":await runDiag();break;
       case "promo-show":{const b=$("#promoBox");if(b)b.hidden=!b.hidden;break}
       case "copy-promo":{const ok=await copyText(promoDump());toast(ok?"800 кодов скопировано":"Не удалось",ok?"ok":"bad");break}
-      case "copy-sql":{const ok=await copyText(SETUP_SQL);toast(ok?"SQL скопирован":"Не удалось",ok?"ok":"bad");break}
+      case "copy-sql":{const ok=await copyText(FULL_SQL);toast(ok?"SQL скопирован — вставь в Supabase":"Не удалось",ok?"ok":"bad");break}
       case "do-register":await doRegister();break;
       case "do-login":await doLogin();break;
     }
@@ -957,21 +1028,22 @@ $("#fPost").addEventListener("change",e=>{const f=Array.from(e.target.files);e.t
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
 $("#brand").addEventListener("click",()=>{const n=Date.now();UI.brandTaps=UI.brandTaps.filter(t=>n-t<1800);UI.brandTaps.push(n);if(UI.brandTaps.length>=5){UI.brandTaps=[];openOwner()}});
 document.addEventListener("dblclick",e=>{const box=e.target.closest("[data-dbl]");if(!box)return;const p=postOf(box.dataset.dbl);if(p&&p.likes.indexOf(S.me)<0)toggleLike(p.id,null)});
-setInterval(()=>{if(S.me&&document.visibilityState==="visible"&&!UI.syncing)loadAll()},20000);
+/* МУЛЬТИПЛЕЕР через устойчивый опрос (WebSocket убран как источник падений). */
+setInterval(()=>{if(S.me&&document.visibilityState==="visible"&&!UI.syncing&&!UI.busy)loadAll()},15000);
 setInterval(()=>{const before=S.stories.length;S.stories=S.stories.filter(s=>s.expires_at>Date.now());if(S.stories.length!==before){rest("rpc/clean_stories",{method:"POST",body:{}}).catch(()=>{});if(UI.tab==="feed")renderFeed();if(UI.modalKind==="story")closeModal()}},10000);
 setInterval(()=>{const u=self();if(u&&u.premium_until&&!u.premium_forever&&new Date(u.premium_until).getTime()<=Date.now()){u.premium_until=null;u.premium_plan="";rest("profiles?id=eq."+S.me,{method:"PATCH",body:{premium_until:null,premium_plan:""}}).catch(()=>{});renderCurrent();toast("Премиум истёк","info")}},15000);
+
+/* ══════════════════ СТАРТ ══════════════════ */
 (async function init(){
   try{
+    const bl=$("#brandLogo");if(bl)bl.innerHTML=HAND;
+    const fav=document.createElement("link");fav.rel="icon";fav.href="data:image/svg+xml,"+enc(HAND);document.head.appendChild(fav);
     if(/[?&]setup=1/.test(location.search)){openOwner();return}
     showAuth("choice");
     pingDB().then(ok=>{if(!ok&&!S.me)showAuth("choice")});
     if(SESSION){
-      try{
-        await token();
-        S.me=SESSION.user.id;
-        seedProfile();
-        await enterApp();
-      }catch(e){clearSession();showAuth("choice")}
+      try{await token();S.me=SESSION.user.id;seedProfile();await enterApp()}
+      catch(e){clearSession();showAuth("choice")}
     }
   }catch(e){showAuth("choice")}
 })();
